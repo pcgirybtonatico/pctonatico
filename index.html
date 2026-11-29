@@ -310,7 +310,7 @@
         Ubicación de la coordinación
       </a>
       <a href="#tramites" onclick="cerrarMenuMovil()" class="block px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange">
-        Trámites y opiniones técnicas
+        Trámites y servicios
       </a>
       <a href="#servicios" onclick="cerrarMenuMovil()" class="block px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange">
         Atención Prehospitalaria, Bomberos y Rescate
@@ -1287,18 +1287,18 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-8">
           <span class="inline-block text-xs font-bold uppercase tracking-widest text-sky-700 bg-sky-50 border border-sky-200 px-3.5 py-1 rounded-full mb-3">
-            Trámites
+            Trámites y servicios
           </span>
           <h2 class="text-2xl sm:text-4xl font-extrabold text-tonatico-charcoal tracking-tight">
-            Opiniones técnicas
+            Qué necesitas
           </h2>
           <p class="mt-3 text-gray-600 text-base sm:text-lg">
-            Elige un trámite. Los documentos se envían por correo desde tu propia cuenta; esta página no los recibe ni los guarda. Solo pirotecnia es presencial. Antes de enviar, <a href="aviso-de-privacidad.html" class="font-semibold text-sky-700 underline underline-offset-2">lee el aviso de privacidad</a>.
+            Elige una opción. Los pretrámites en línea se envían por correo desde tu propia cuenta; esta página no recibe ni guarda documentos. Solo la quema y venta de pirotecnia es presencial. Para emergencias, llama al 911. Antes de enviar, <a href="aviso-de-privacidad.html" class="font-semibold text-sky-700 underline underline-offset-2">lee el aviso de privacidad</a>.
           </p>
         </div>
       </div>
 
-      <!-- Carrusel dinámico de Trámites -->
+      <!-- Carrusel dinámico de Trámites y servicios -->
       <div id="carruselTramites" class="carrusel-wrap" style="--dot-acc:#0369a1">
         <button type="button" data-dir="-1" aria-label="Trámite anterior" class="carrusel-btn carrusel-btn--prev">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
@@ -1309,87 +1309,162 @@
 
         <div class="carrusel-track">
 
-          <!-- Trámite 1: Traslado de dominio -->
+          <!-- 01: Opinión técnica de riesgo -->
           <article class="carrusel-card is-active">
             <div>
               <div class="carrusel-header carrusel-header--sky">
                 <span class="inline-block text-xs font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full mb-2.5">
-                  Trámite 01 · Por correo
+                  01 · Pretrámite en línea
                 </span>
-                <h3 class="text-2xl font-extrabold leading-tight">Traslado de dominio</h3>
-                <p class="text-xs text-sky-100 mt-1">Para ubicar tu terreno en el Atlas de Riesgos</p>
+                <h3 class="text-2xl font-extrabold leading-tight">Opinión técnica de riesgo</h3>
+                <p class="text-xs text-white/90 mt-1">Dictamen para construir, abrir un negocio o usar un terreno</p>
               </div>
-
-              <ul class="space-y-2.5 text-sm text-gray-700 mb-6">
-                <li class="flex gap-2.5"><svg class="w-4 h-4 text-sky-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>Oficio dirigido a la Coordinación. Lo generas abajo.</span></li>
-                <li class="flex gap-2.5"><svg class="w-4 h-4 text-sky-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>Coordenadas del terreno (latitud y longitud).</span></li>
-                <li class="flex gap-2.5"><svg class="w-4 h-4 text-sky-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>Título de propiedad.</span></li>
-                <li class="flex gap-2.5"><svg class="w-4 h-4 text-sky-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>Credencial para votar del titular.</span></li>
-                <li class="flex gap-2.5"><svg class="w-4 h-4 text-sky-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>Carta poder, si otra persona hace el trámite.</span></li>
-              </ul>
+              <ul class="space-y-2.5 text-sm text-gray-700 mb-5"><li class="flex gap-2.5"><svg class="w-4 h-4 text-sky-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>Revisa riesgos como laderas, inundación o gas.</span></li><li class="flex gap-2.5"><svg class="w-4 h-4 text-sky-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>El traslado de dominio se tramita como opinión técnica de riesgo.</span></li></ul>
             </div>
 
-            <div>
-              <a href="#generador" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-sky-700 text-white font-bold text-sm hover:bg-sky-800 transition-all">Generar mi oficio</a>
-              <p class="mt-2.5 text-xs text-center text-gray-500">Se envía por correo electrónico.</p>
+            <div class="space-y-2.5">
+              <details class="rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700"><summary class="cursor-pointer font-bold text-gray-900">Documentos del pretrámite (5)</summary><ul class="mt-3 list-disc space-y-1.5 pl-5"><li>Oficio dirigido a la Coordinación (puedes generarlo abajo).</li><li>Coordenadas del terreno (latitud y longitud).</li><li>Título de propiedad.</li><li>INE del titular.</li><li>Carta poder, si otra persona hace el trámite.</li></ul></details><div class="space-y-2.5"><a href="mailto:proteccion.civil@tonatico.gob.mx?subject=Pretr%C3%A1mite%20en%20l%C3%ADnea%3A%20opini%C3%B3n%20t%C3%A9cnica%20de%20riesgo&amp;body=Solicito%20opini%C3%B3n%20t%C3%A9cnica%20de%20riesgo%20%28incluye%20traslado%20de%20dominio%29.%0A%0ANombre%20del%20solicitante%3A%0AUbicaci%C3%B3n%20del%20predio%20o%20zona%3A%0ATipo%20de%20obra%20o%20uso%20%28construcci%C3%B3n%2C%20negocio%2C%20terreno%29%3A%0ACoordenadas%20%28latitud%2C%20longitud%29%3A%0A%0AAdjunto%3A%20oficio%20dirigido%20a%20la%20Coordinaci%C3%B3n%2C%20t%C3%ADtulo%20de%20propiedad%2C%20INE%20del%20titular%20y%20carta%20poder%20si%20aplica." class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-sky-700 text-white font-bold text-sm hover:bg-sky-800 transition-all">Enviar pretrámite por correo</a><a href="#generador" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border-2 border-sky-700 text-sky-800 font-bold text-sm hover:bg-sky-50 transition-all">Generar oficio de traslado de dominio</a><p class="pt-1 text-xs text-center text-gray-500">El generador de abajo crea el oficio en tu equipo. Adjunta el PDF a tu correo.</p></div>
             </div>
           </article>
 
-          <!-- Trámite 2: Opinión técnica de riesgos -->
+          <!-- 02: Asistencia en eventos -->
           <article class="carrusel-card">
             <div>
-              <div class="carrusel-header carrusel-header--orange">
+              <div class="carrusel-header carrusel-header--emerald">
                 <span class="inline-block text-xs font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full mb-2.5">
-                  Trámite 02 · Por correo
+                  02 · Pretrámite en línea
                 </span>
-                <h3 class="text-2xl font-extrabold leading-tight">Opinión técnica de riesgos</h3>
-                <p class="text-xs text-white/90 mt-1">Para reportar una condición de riesgo</p>
+                <h3 class="text-2xl font-extrabold leading-tight">Asistencia en eventos</h3>
+                <p class="text-xs text-white/90 mt-1">Públicos, sociales o privados</p>
               </div>
-
-              <ul class="space-y-2.5 text-sm text-gray-700 mb-6">
-                <li class="flex gap-2.5"><svg class="w-4 h-4 text-tonatico-orange shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>INE del solicitante.</span></li>
-                <li class="flex gap-2.5"><svg class="w-4 h-4 text-tonatico-orange shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>Solicitud dirigida al coordinador, con la explicación de la condición de riesgo que se reporta.</span></li>
-                <li class="flex gap-2.5"><svg class="w-4 h-4 text-tonatico-orange shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>Ubicación del predio o de la zona.</span></li>
-              </ul>
+              <ul class="space-y-2.5 text-sm text-gray-700 mb-5"><li class="flex gap-2.5"><svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>Para que PC cubra fiestas, jaripeos, eventos religiosos, deportivos y masivos.</span></li><li class="flex gap-2.5"><svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>Pídelo con anticipación.</span></li></ul>
             </div>
 
-            <div>
-              <a href="mailto:proteccion.civil@tonatico.gob.mx?subject=Opini%C3%B3n%20t%C3%A9cnica%20de%20riesgos&amp;body=Solicito%20opini%C3%B3n%20t%C3%A9cnica%20de%20riesgos.%0A%0ANombre%20del%20solicitante%3A%0AUbicaci%C3%B3n%20del%20predio%20o%20zona%3A%0ACondici%C3%B3n%20de%20riesgo%20que%20se%20reporta%3A%0A%0AAdjunto%3A%20INE%20y%20solicitud%20dirigida%20al%20coordinador." class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-tonatico-orange text-white font-bold text-sm hover:bg-tonatico-deep transition-all">Enviar por correo</a>
-              <p class="mt-2.5 text-xs text-center text-gray-500">Se envía desde tu propio correo. Adjunta tu INE y tu solicitud.</p>
+            <div class="space-y-2.5">
+              <details class="rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700"><summary class="cursor-pointer font-bold text-gray-900">Documentos del pretrámite (7)</summary><ul class="mt-3 list-disc space-y-1.5 pl-5"><li>Oficio simple de solicitud dirigido al Coordinador.</li><li>Fecha, hora, lugar exacto y tipo de evento.</li><li>Aforo estimado y programa o itinerario del evento.</li><li>Croquis del lugar, salidas y punto de reunión.</li><li>Nombre y teléfono del responsable del evento.</li><li>Identificación oficial del solicitante.</li><li>Comprobante de domicilio vigente.</li></ul></details><div class="space-y-2.5"><a href="mailto:proteccion.civil@tonatico.gob.mx?subject=Pretr%C3%A1mite%20en%20l%C3%ADnea%3A%20asistencia%20de%20Protecci%C3%B3n%20Civil%20en%20evento&amp;body=Solicito%20asistencia%20de%20Protecci%C3%B3n%20Civil%20en%20un%20evento.%0A%0AFecha%3A%0AHora%3A%0ALugar%20exacto%3A%0ATipo%20de%20evento%3A%0AAforo%20estimado%3A%0ANombre%20y%20tel%C3%A9fono%20del%20responsable%20del%20evento%3A%0A%0AAdjunto%3A%20oficio%20de%20solicitud%20dirigido%20al%20Coordinador%2C%20programa%20o%20itinerario%2C%20croquis%20del%20lugar%20con%20salidas%20y%20punto%20de%20reuni%C3%B3n%2C%20identificaci%C3%B3n%20oficial%20del%20solicitante%20y%20comprobante%20de%20domicilio%20vigente." class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700 transition-all">Enviar pretrámite por correo</a><p class="pt-1 text-xs text-center text-gray-500">Se envía desde tu correo. Adjunta los documentos.</p></div>
             </div>
           </article>
 
-          <!-- Trámite 3: Quema de pirotecnia -->
+          <!-- 03: Atención a reportes de emergencia -->
           <article class="carrusel-card">
             <div>
               <div class="carrusel-header carrusel-header--rose">
                 <span class="inline-block text-xs font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full mb-2.5">
-                  Trámite 03 · Presencial
+                  03 · Urgencias · 24/7
                 </span>
-                <h3 class="text-2xl font-extrabold leading-tight">Quema de pirotecnia</h3>
-                <p class="text-xs text-white/90 mt-1">Revisión de seguridad antes de la quema</p>
+                <h3 class="text-2xl font-extrabold leading-tight">Atención a reportes de emergencia</h3>
+                <p class="text-xs text-white/90 mt-1">Incendio, accidente, fuga, rescate</p>
               </div>
-
-              <ul class="space-y-2.5 text-sm text-gray-700 mb-5">
-                <li class="flex gap-2.5"><svg class="w-4 h-4 text-rose-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>Identificación oficial del titular.</span></li>
-                <li class="flex gap-2.5"><svg class="w-4 h-4 text-rose-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>Permiso vigente. Si es posible, constancia del trámite de renovación.</span></li>
-                <li class="flex gap-2.5"><svg class="w-4 h-4 text-rose-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>Carta responsiva firmada.</span></li>
-              </ul>
+              <ul class="space-y-2.5 text-sm text-gray-700 mb-5"><li class="flex gap-2.5"><svg class="w-4 h-4 text-rose-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>No es un trámite: es el servicio diario, las 24 horas.</span></li><li class="flex gap-2.5"><svg class="w-4 h-4 text-rose-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>Llama al 911 o a la línea directa municipal.</span></li></ul>
             </div>
 
-            <div class="space-y-2 text-xs font-semibold text-gray-600">
-              <p class="bg-gray-100 rounded-xl px-4 py-2.5">Trámite presencial. Lunes a viernes, de 9:00 a 15:00 horas.</p>
-              <p class="bg-amber-50 text-amber-900 rounded-xl px-4 py-2.5">Se verifican las medidas de seguridad al implementar los artefactos.</p>
+            <div class="space-y-2.5">
+              <div class="space-y-2.5"><a href="tel:911" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-rose-700 text-white font-bold text-sm hover:bg-rose-800 transition-all">Llamar al 911</a><a href="tel:7211410954" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border-2 border-rose-200 text-rose-800 font-bold text-sm hover:bg-rose-50 transition-all">Línea directa: 721 141 0954</a></div>
+            </div>
+          </article>
+
+          <!-- 04: Quema y venta de pirotecnia -->
+          <article class="carrusel-card">
+            <div>
+              <div class="carrusel-header carrusel-header--orange">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full mb-2.5">
+                  04 · Trámite · Presencial
+                </span>
+                <h3 class="text-2xl font-extrabold leading-tight">Quema y venta de pirotecnia</h3>
+                <p class="text-xs text-white/90 mt-1">Permiso para quemar castillos, toritos o vender cohetes</p>
+              </div>
+              <ul class="space-y-2.5 text-sm text-gray-700 mb-5"><li class="flex gap-2.5"><svg class="w-4 h-4 text-tonatico-orange shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>Identificación oficial del titular.</span></li><li class="flex gap-2.5"><svg class="w-4 h-4 text-tonatico-orange shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>Permiso vigente. Si es posible, constancia del trámite de renovación.</span></li><li class="flex gap-2.5"><svg class="w-4 h-4 text-tonatico-orange shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>Carta responsiva firmada.</span></li></ul>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="space-y-2 text-xs font-semibold text-gray-600"><p class="bg-gray-100 rounded-xl px-4 py-2.5">Trámite presencial. Lunes a viernes, de 9:00 a 15:00 horas.</p><p class="bg-amber-50 text-amber-900 rounded-xl px-4 py-2.5">Se verifican las medidas de seguridad al implementar los artefactos.</p></div>
+            </div>
+          </article>
+
+          <!-- 05: Capacitación y difusión -->
+          <article class="carrusel-card">
+            <div>
+              <div class="carrusel-header carrusel-header--emerald">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full mb-2.5">
+                  05 · Pretrámite en línea
+                </span>
+                <h3 class="text-2xl font-extrabold leading-tight">Capacitación y difusión</h3>
+                <p class="text-xs text-white/90 mt-1">Cultura de la protección civil</p>
+              </div>
+              <ul class="space-y-2.5 text-sm text-gray-700 mb-5"><li class="flex gap-2.5"><svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>Curso, plática o simulacro para escuelas, empresas, comités y población.</span></li><li class="flex gap-2.5"><svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>Temas como sismos, incendios, primeros auxilios y evacuación.</span></li></ul>
+            </div>
+
+            <div class="space-y-2.5">
+              <details class="rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700"><summary class="cursor-pointer font-bold text-gray-900">Documentos del pretrámite (7)</summary><ul class="mt-3 list-disc space-y-1.5 pl-5"><li>Solicitud por escrito dirigida al titular de Protección Civil.</li><li>Tema que quieres: sismos, incendios, primeros auxilios, evacuación, etc.</li><li>Fecha y hora propuesta, y lugar donde se realizará.</li><li>Número de personas que participarán y nombre del responsable.</li><li>Teléfono y correo de contacto.</li><li>INE del solicitante.</li><li>Nombre de la institución, si es para empresa o escuela.</li></ul></details><div class="space-y-2.5"><a href="mailto:proteccion.civil@tonatico.gob.mx?subject=Pretr%C3%A1mite%20en%20l%C3%ADnea%3A%20capacitaci%C3%B3n%20en%20protecci%C3%B3n%20civil&amp;body=Solicito%20curso%2C%20pl%C3%A1tica%20o%20simulacro%20de%20protecci%C3%B3n%20civil.%0A%0ATema%3A%0AFecha%20y%20hora%20propuesta%3A%0ALugar%3A%0AN%C3%BAmero%20de%20personas%20que%20participar%C3%A1n%3A%0ANombre%20del%20responsable%3A%0ATel%C3%A9fono%20y%20correo%20de%20contacto%3A%0AInstituci%C3%B3n%20%28si%20es%20empresa%20o%20escuela%29%3A%0A%0AAdjunto%3A%20solicitud%20por%20escrito%20dirigida%20al%20titular%20de%20Protecci%C3%B3n%20Civil%20e%20INE%20del%20solicitante." class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700 transition-all">Enviar pretrámite por correo</a><p class="pt-1 text-xs text-center text-gray-500">Se envía desde tu correo. Adjunta los documentos.</p></div>
+            </div>
+          </article>
+
+          <!-- 06: Programa interno de protección civil -->
+          <article class="carrusel-card">
+            <div>
+              <div class="carrusel-header carrusel-header--sky">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full mb-2.5">
+                  06 · Pretrámite en línea
+                </span>
+                <h3 class="text-2xl font-extrabold leading-tight">Programa interno de protección civil</h3>
+                <p class="text-xs text-white/90 mt-1">Revisión y validación</p>
+              </div>
+              <ul class="space-y-2.5 text-sm text-gray-700 mb-5"><li class="flex gap-2.5"><svg class="w-4 h-4 text-sky-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>Para negocios, escuelas y empresas que ya tienen su programa interno.</span></li><li class="flex gap-2.5"><svg class="w-4 h-4 text-sky-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>PC lo revisa y lo valida. Sin validación, otros trámites no lo aceptan.</span></li><li class="flex gap-2.5"><svg class="w-4 h-4 text-sky-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>En el Estado de México se registra y se revalida cada año.</span></li></ul>
+            </div>
+
+            <div class="space-y-2.5">
+              <details class="rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700"><summary class="cursor-pointer font-bold text-gray-900">Documentos del pretrámite (10)</summary><ul class="mt-3 list-disc space-y-1.5 pl-5"><li>Programa Interno de Protección Civil, impreso y en digital, completo.</li><li>Acta constitutiva, si es empresa.</li><li>INE del propietario o representante.</li><li>Si hay representante: carta poder o poder notarial.</li><li>Croquis del área con punto de reunión, extintores, botiquín, salidas y rutas de evacuación.</li><li>Dictamen estructural, dictamen eléctrico y dictamen de gas.</li><li>Carta responsiva de extintores, con la última factura o nota de compra o recarga.</li><li>Constancias de capacitación con registro ante PC.</li><li>Fotografías de fachada, extintores y señalética.</li><li>Póliza de seguro, si aplica.</li></ul></details><div class="space-y-2.5"><a href="mailto:proteccion.civil@tonatico.gob.mx?subject=Pretr%C3%A1mite%20en%20l%C3%ADnea%3A%20revisi%C3%B3n%20de%20programa%20interno&amp;body=Solicito%20revisi%C3%B3n%20y%20validaci%C3%B3n%20de%20mi%20programa%20interno%20de%20protecci%C3%B3n%20civil.%0A%0ANombre%20del%20establecimiento%3A%0AGiro%20o%20actividad%3A%0ADomicilio%3A%0AResponsable%20del%20programa%3A%0ATel%C3%A9fono%20de%20contacto%3A%0A%0AAdjunto%3A%20los%20documentos%20de%20la%20lista%20del%20tr%C3%A1mite%20%28programa%20interno%20completo%20impreso%20y%20en%20digital%2C%20identificaciones%2C%20croquis%2C%20dict%C3%A1menes%2C%20carta%20responsiva%20de%20extintores%2C%20constancias%20de%20capacitaci%C3%B3n%20y%20fotograf%C3%ADas%29." class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-sky-700 text-white font-bold text-sm hover:bg-sky-800 transition-all">Enviar pretrámite por correo</a><p class="pt-1 text-xs text-center text-gray-500">Es el pretrámite que más documentos pide. Se envía desde tu correo.</p></div>
+            </div>
+          </article>
+
+          <!-- 07: Traslado programado de pacientes -->
+          <article class="carrusel-card">
+            <div>
+              <div class="carrusel-header carrusel-header--charcoal">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full mb-2.5">
+                  07 · Pretrámite en línea
+                </span>
+                <h3 class="text-2xl font-extrabold leading-tight">Traslado programado de pacientes</h3>
+                <p class="text-xs text-white/90 mt-1">No es emergencia: traslado ya agendado</p>
+              </div>
+              <ul class="space-y-2.5 text-sm text-gray-700 mb-5"><li class="flex gap-2.5"><svg class="w-4 h-4 text-gray-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>Traslado a cita, hospital o estudio.</span></li><li class="flex gap-2.5"><svg class="w-4 h-4 text-gray-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>Pídelo con al menos 6 a 8 días de anticipación.</span></li><li class="flex gap-2.5"><svg class="w-4 h-4 text-gray-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>Si es una emergencia, llama al 911.</span></li></ul>
+            </div>
+
+            <div class="space-y-2.5">
+              <details class="rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700"><summary class="cursor-pointer font-bold text-gray-900">Documentos del pretrámite (8)</summary><ul class="mt-3 list-disc space-y-1.5 pl-5"><li>Solicitud del servicio por escrito o en formato.</li><li>Datos del solicitante: nombre, teléfono y parentesco.</li><li>Datos del paciente, origen, destino, fecha y hora del traslado.</li><li>Nota médica, envío del médico o cita médica.</li><li>Alta del hospital, si viene de ahí.</li><li>Certificado de que no tiene enfermedad infectocontagiosa ni respiratoria.</li><li>INE del paciente y del familiar responsable.</li><li>Confirmar que el paciente no requiere atención especial durante el traslado.</li></ul></details><div class="space-y-2.5"><a href="mailto:proteccion.civil@tonatico.gob.mx?subject=Pretr%C3%A1mite%20en%20l%C3%ADnea%3A%20traslado%20programado&amp;body=Solicito%20traslado%20programado%20de%20paciente.%0A%0ANombre%20y%20tel%C3%A9fono%20del%20solicitante%3A%0AParentesco%20con%20el%20paciente%3A%0ANombre%20del%20paciente%3A%0AFecha%20y%20hora%20del%20traslado%3A%0AOrigen%3A%0ADestino%20%28consulta%2C%20hospital%20o%20estudio%29%3A%0AEl%20paciente%20no%20requiere%20atenci%C3%B3n%20especial%20durante%20el%20traslado%20%28s%C3%AD%2Fno%29%3A%0A%0AAdjunto%3A%20solicitud%20por%20escrito%2C%20nota%20o%20cita%20m%C3%A9dica%2C%20alta%20hospitalaria%20si%20aplica%2C%20certificado%20de%20que%20no%20padece%20enfermedad%20infectocontagiosa%20o%20respiratoria%2C%20e%20INE%20del%20paciente%20y%20del%20familiar%20responsable.%0A%0ANo%20escribas%20diagn%C3%B3sticos%20en%20el%20cuerpo%20del%20correo." class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-tonatico-charcoal text-white font-bold text-sm hover:bg-gray-800 transition-all">Enviar pretrámite por correo</a><p class="pt-1 text-xs text-center text-gray-500">Adjunta los documentos médicos al correo. En el cuerpo escribe solo los datos del traslado.</p></div>
+            </div>
+          </article>
+
+          <!-- 08: Verificación de medidas de seguridad -->
+          <article class="carrusel-card">
+            <div>
+              <div class="carrusel-header carrusel-header--charcoal">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full mb-2.5">
+                  08 · Pretrámite en línea
+                </span>
+                <h3 class="text-2xl font-extrabold leading-tight">Verificación de medidas de seguridad</h3>
+                <p class="text-xs text-white/90 mt-1">Para establecimientos, escuelas y estancias</p>
+              </div>
+              <ul class="space-y-2.5 text-sm text-gray-700 mb-5"><li class="flex gap-2.5"><svg class="w-4 h-4 text-gray-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>Visita para confirmar que tu lugar puede operar con seguridad.</span></li><li class="flex gap-2.5"><svg class="w-4 h-4 text-gray-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>El dueño o responsable debe estar presente durante la inspección.</span></li></ul>
+            </div>
+
+            <div class="space-y-2.5">
+              <details class="rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700"><summary class="cursor-pointer font-bold text-gray-900">Documentos del pretrámite (10)</summary><ul class="mt-3 list-disc space-y-1.5 pl-5"><li>Solicitud de inspección o verificación del establecimiento.</li><li>Identificación oficial de quien hace el trámite.</li><li>RFC de la empresa.</li><li>Acta constitutiva, si es apoderado legal.</li><li>Dictamen de uso de suelo vigente.</li><li>Licencia de funcionamiento del año anterior, o factibilidad de giro.</li><li>Nota de compra o carta responsiva de extintor de 4.5 o 6 kg, vigente y señalizado.</li><li>Fotografías del botiquín abierto y cerrado, con material de curación.</li><li>Fotografías de la instalación eléctrica, acometida y centro de carga.</li><li>Fotografías de señalamientos, salidas de emergencia, punto de reunión y detector de humo.</li></ul></details><div class="space-y-2.5"><a href="mailto:proteccion.civil@tonatico.gob.mx?subject=Pretr%C3%A1mite%20en%20l%C3%ADnea%3A%20verificaci%C3%B3n%20de%20medidas%20de%20seguridad&amp;body=Solicito%20verificaci%C3%B3n%20de%20medidas%20de%20seguridad%20en%20mi%20establecimiento.%0A%0ANombre%20del%20establecimiento%3A%0AGiro%20%28negocio%2C%20escuela%20o%20estancia%29%3A%0ADomicilio%3A%0ANombre%20de%20quien%20hace%20el%20tr%C3%A1mite%3A%0ATel%C3%A9fono%20de%20contacto%3A%0AHorario%20preferido%20para%20la%20visita%3A%0A%0AAdjunto%3A%20identificaci%C3%B3n%20oficial%2C%20RFC%20de%20la%20empresa%2C%20acta%20constitutiva%20si%20hay%20apoderado%20legal%2C%20dictamen%20de%20uso%20de%20suelo%20vigente%2C%20licencia%20de%20funcionamiento%20del%20a%C3%B1o%20anterior%20o%20factibilidad%20de%20giro%2C%20nota%20de%20compra%20o%20carta%20responsiva%20de%20extintor%2C%20y%20fotograf%C3%ADas%20de%20botiqu%C3%ADn%2C%20instalaci%C3%B3n%20el%C3%A9ctrica%2C%20se%C3%B1alamientos%20y%20salidas." class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-tonatico-charcoal text-white font-bold text-sm hover:bg-gray-800 transition-all">Enviar pretrámite por correo</a><p class="pt-1 text-xs text-center text-gray-500">Se envía desde tu correo. Adjunta los documentos.</p></div>
             </div>
           </article>
 
         </div>
 
-        <p class="sm:hidden text-center text-xs text-gray-500 mt-1">Desliza para ver los trámites</p>
-        <div class="carrusel-dots" role="group" aria-label="Elegir trámite">
-          <button type="button" data-index="0" class="carrusel-dot is-on" aria-label="Trámite 1"></button>
-          <button type="button" data-index="1" class="carrusel-dot" aria-label="Trámite 2"></button>
-          <button type="button" data-index="2" class="carrusel-dot" aria-label="Trámite 3"></button>
+        <p class="sm:hidden text-center text-xs text-gray-500 mt-1">Desliza para ver las opciones</p>
+        <div class="carrusel-dots" role="group" aria-label="Elegir trámite o servicio">
+          <button type="button" data-index="0" class="carrusel-dot is-on" aria-label="Trámite o servicio 1"></button>
+          <button type="button" data-index="1" class="carrusel-dot" aria-label="Trámite o servicio 2"></button>
+          <button type="button" data-index="2" class="carrusel-dot" aria-label="Trámite o servicio 3"></button>
+          <button type="button" data-index="3" class="carrusel-dot" aria-label="Trámite o servicio 4"></button>
+          <button type="button" data-index="4" class="carrusel-dot" aria-label="Trámite o servicio 5"></button>
+          <button type="button" data-index="5" class="carrusel-dot" aria-label="Trámite o servicio 6"></button>
+          <button type="button" data-index="6" class="carrusel-dot" aria-label="Trámite o servicio 7"></button>
+          <button type="button" data-index="7" class="carrusel-dot" aria-label="Trámite o servicio 8"></button>
         </div>
       </div>
 
@@ -1456,6 +1531,7 @@
               <button type="button" id="btnCorreo" class="w-full mt-3 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl border-2 border-sky-700 text-sky-800 font-bold text-sm sm:text-base hover:bg-sky-50 transition-all">
                 Enviar oficio por correo a la Coordinación
               </button>
+              <p id="estadoEnvio" class="mt-3 text-sm text-gray-700" aria-live="polite"></p>
               <p class="mt-3 text-xs text-gray-500">Primero guarda el oficio como PDF. Luego, en el correo que se abre, adjunta el PDF, el título de propiedad y la credencial para votar del titular.</p>
             </form>
           </article>
@@ -1518,6 +1594,52 @@
       initCarrusel('carruselInstrumentos');
       initCarrusel('carruselTramites');
 
+      // Folio de la solicitud. Se crea una vez por llenado y lo usan el oficio impreso
+      // y el envío. No se guarda en el navegador: solo vive mientras la página esté abierta.
+      let folioActual = null;
+      function obtenerFolio() {
+        if (!folioActual) {
+          const hoy = new Date();
+          const aammdd = String(hoy.getFullYear()).slice(2) +
+            String(hoy.getMonth() + 1).padStart(2, '0') +
+            String(hoy.getDate()).padStart(2, '0');
+          const alfabeto = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+          let azar = '';
+          for (let i = 0; i < 4; i++) azar += alfabeto[Math.floor(Math.random() * alfabeto.length)];
+          folioActual = 'PC-T01-' + aammdd + '-' + azar;
+        }
+        return folioActual;
+      }
+      window.PCTramites = { obtenerFolio: obtenerFolio };
+
+      // Envío directo de la solicitud (solo datos, nunca documentos).
+      // Vacío = desactivado: el botón usa el correo del navegador de la persona.
+      // Solo se llena cuando la Coordinación contrate el servicio de formularios
+      // y el aviso de privacidad ya lo declare como encargado.
+      const ENVIO_URL = '';
+
+      async function enviarSolicitud(datos, boton, estado) {
+        boton.disabled = true;
+        estado.textContent = 'Enviando solicitud...';
+        const cuerpo = new FormData();
+        Object.keys(datos).forEach((k) => cuerpo.append(k, datos[k]));
+        try {
+          const respuesta = await fetch(ENVIO_URL, {
+            method: 'POST',
+            body: cuerpo,
+            headers: { Accept: 'application/json' }
+          });
+          if (!respuesta.ok) throw new Error('HTTP ' + respuesta.status);
+          estado.textContent = 'Solicitud registrada con el folio ' + datos.folio +
+            '. Envía tus documentos por correo a proteccion.civil@tonatico.gob.mx y cita este folio.';
+        } catch (error) {
+          estado.textContent = 'No se pudo enviar la solicitud. Folio ' + datos.folio +
+            '. Usa "Enviar oficio por correo" para intentarlo de otra forma.';
+        } finally {
+          boton.disabled = false;
+        }
+      }
+
       const btnCorreo = document.getElementById('btnCorreo');
       if (btnCorreo) {
         btnCorreo.addEventListener('click', () => {
@@ -1527,7 +1649,27 @@
           const titular = v('ofTitular');
           const solicitante = v('ofSolicitante') || titular;
           const cartaPoder = document.getElementById('ofCartaPoder').checked;
+          const folio = obtenerFolio();
+
+          if (ENVIO_URL) {
+            enviarSolicitud({
+              folio: folio,
+              tramite: 'Opinión técnica de traslado de dominio',
+              titular: titular,
+              solicitante: solicitante,
+              ubicacion: v('ofUbicacion'),
+              latitud: v('ofLat'),
+              longitud: v('ofLon'),
+              clave_catastral: v('ofClave') || 'No proporcionada',
+              carta_poder: cartaPoder ? 'Sí' : 'No'
+            }, btnCorreo, document.getElementById('estadoEnvio'));
+            return;
+          }
+
+          // Respaldo sin servidor: abre el correo de la persona con los datos ya escritos.
+          // El asunto lleva solo el folio, sin nombres.
           const cuerpo = [
+            'Folio: ' + folio, '',
             'Solicito opinión técnica de traslado de dominio.', '',
             'Titular del predio: ' + titular,
             'Quien presenta el trámite: ' + solicitante,
@@ -1537,7 +1679,7 @@
             'Presenta carta poder: ' + (cartaPoder ? 'Sí' : 'No'), '',
             'Adjunto: oficio en PDF, título de propiedad y copia de la credencial para votar del titular' + (cartaPoder ? ', y carta poder.' : '.')
           ].join('\n');
-          const asunto = 'Opinión técnica de traslado de dominio - ' + titular;
+          const asunto = 'Opinión técnica de traslado de dominio - Folio ' + folio;
           window.location.href = 'mailto:proteccion.civil@tonatico.gob.mx?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
         });
       }
@@ -1630,6 +1772,7 @@
           const clave = valor('ofClave') || 'No aplica';
           const cartaPoder = document.getElementById('ofCartaPoder').checked;
           const fecha = new Date().toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
+          const folio = window.PCTramites ? window.PCTramites.obtenerFolio() : '';
 
           const anexos = ['Título de propiedad', 'Copia de la credencial para votar del titular'];
           if (cartaPoder) anexos.push('Carta poder');
@@ -1656,6 +1799,7 @@
 <div class="no-imprimir"><button onclick="window.print()">Imprimir oficio</button></div>
 <p class="fecha">Tonatico, Estado de México, a ${esc(fecha)}.</p>
 <p class="presente">Coordinador(a) Municipal de Protección Civil<br>Gestión Integral del Riesgo y Bomberos<br>Tonatico, Estado de México<br>P R E S E N T E</p>
+<p><strong>Folio:</strong> ${esc(folio)}</p>
 <p><strong>Asunto:</strong> Solicitud de opinión técnica de traslado de dominio.</p>
 <p>Por medio del presente, solicito la opinión técnica de traslado de dominio del predio que se describe a continuación:</p>
 <ul class="datos">
