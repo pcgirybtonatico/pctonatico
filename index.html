@@ -45,6 +45,14 @@
     @media (min-width: 1024px) { .logo-tonatico { height: 2.75rem; } .logo-escudo { height: 3rem; } }
     .logo-hero { display: block; width: 100%; height: 100%; object-fit: contain; }
 
+    /* Galería de Temporada Invernal (independiente de tailwind.css) */
+    .galeria-invierno { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 640px) { .galeria-invierno { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .galeria-invierno { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .galeria-invierno a { display: block; border-radius: 1.25rem; overflow: hidden; border: 1px solid #e5e7eb; background: #ffffff; box-shadow: 0 10px 25px -18px rgba(31, 41, 55, .35); transition: transform .3s ease, box-shadow .3s ease; }
+    .galeria-invierno a:hover, .galeria-invierno a:focus-visible { transform: translateY(-3px); box-shadow: 0 18px 32px -20px rgba(31, 41, 55, .45); }
+    .galeria-invierno img { display: block; width: 100%; height: auto; }
+
     /* Carrusel dinámico centrado (Instrumentos y Trámites; independiente de tailwind.css) */
     .carrusel-wrap { position: relative; max-width: 80rem; margin: 0 auto; }
     .carrusel-track {
@@ -312,6 +320,9 @@
       </a>
       <a href="#programa-lluvias" onclick="cerrarMenuMovil()" class="block px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange">
         Programa Especial de Lluvias 2026
+      </a>
+      <a href="#temporada" onclick="cerrarMenuMovil()" class="block px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange">
+        Temporada Invernal 2026-2027
       </a>
       <button type="button" onclick="cerrarMenuMovil(); abrirBoletinInvierno();" class="w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-sky-800 bg-sky-50 hover:bg-sky-100 flex items-center justify-between">
         <span>Alerta: Ambiente frío</span>
@@ -1113,6 +1124,54 @@
               </a>
             </div>
           </div>
+        </div>
+        <!-- Atlas de riesgos: estatal y nacional (complementan el Atlas municipal) -->
+        <div id="atlas-riesgos" class="mt-12 rounded-3xl bg-white border border-gray-200 p-7 sm:p-10 shadow-sm scroll-mt-24">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="max-w-2xl space-y-3">
+              <span class="inline-block text-xs font-bold uppercase tracking-widest text-tonatico-orange bg-orange-50 border border-orange-200 px-3 py-1 rounded-full">
+                Atlas de riesgos
+              </span>
+              <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-tonatico-charcoal">Consulta también los atlas estatal y nacional</h3>
+              <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                Además del Atlas de Riesgos municipal, puedes consultar el Atlas de Riesgos del Estado de México y el Atlas Nacional de Riesgos, que publica el Centro Nacional de Prevención de Desastres.
+              </p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+              <a href="https://atlasderiesgo.edomex.gob.mx/atlas/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-tonatico-orange text-white font-bold shadow-md hover:bg-tonatico-deep transition-colors">
+                Atlas de Riesgos del Estado de México
+              </a>
+              <a href="http://www.atlasnacionalderiesgos.gob.mx/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white border border-tonatico-orange text-tonatico-orange font-bold hover:bg-orange-50 transition-colors">
+                Atlas Nacional de Riesgos
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Temporada Invernal 2026-2027: materiales de difusión de la Coordinación General estatal -->
+    <section id="temporada" class="py-16 sm:py-20 bg-white border-t border-gray-200 scroll-mt-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-tonatico-orange bg-orange-50 border border-orange-200 px-3.5 py-1 rounded-full mb-3">
+            Recomendaciones de protección civil
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-tonatico-charcoal tracking-tight">
+            Temporada Invernal <span style="white-space: nowrap;">2026-2027</span>
+          </h2>
+          <p class="mt-3 text-gray-600 text-base sm:text-lg">
+            Materiales de difusión que envió la Coordinación General de Protección Civil del Estado de México. Toca una imagen para verla completa.
+          </p>
+        </div>
+
+        <div class="galeria-invierno">
+          <a href="temporada-invernal-1.webp" target="_blank" rel="noopener"><img src="temporada-invernal-1.webp" alt="Recomendaciones de protección civil para la temporada invernal (infografía 1 de 2)" width="1200" height="1200" loading="lazy" /></a>
+          <a href="temporada-invernal-2.webp" target="_blank" rel="noopener"><img src="temporada-invernal-2.webp" alt="Recomendaciones de protección civil para la temporada invernal (infografía 2 de 2)" width="1200" height="1200" loading="lazy" /></a>
+          <a href="temporada-invernal-3.webp" target="_blank" rel="noopener"><img src="temporada-invernal-3.webp" alt="En esta temporada invernal, no utilices braseros, anafres y estufas para calentar tu casa" width="1200" height="1200" loading="lazy" /></a>
+          <a href="temporada-invernal-4.webp" target="_blank" rel="noopener"><img src="temporada-invernal-4.webp" alt="Prevé riesgos en esta temporada invernal: usa varias capas de ropa, cubre cabeza y manos" width="1200" height="1200" loading="lazy" /></a>
+          <a href="temporada-invernal-5.webp" target="_blank" rel="noopener"><img src="temporada-invernal-5.webp" alt="En esta temporada invernal, protege a tus mascotas, ganado y plantas del frío" width="1200" height="1200" loading="lazy" /></a>
+          <a href="temporada-invernal-6.webp" target="_blank" rel="noopener"><img src="temporada-invernal-6.webp" alt="Ante presencia de neblina: mantén la distancia, no uses luces altas y enciende las intermitentes" width="1200" height="1200" loading="lazy" /></a>
         </div>
       </div>
     </section>
@@ -1923,6 +1982,7 @@
             <li><a href="#servicios" class="hover:text-tonatico-orange transition-colors">Atención Prehospitalaria, Bomberos y Rescate</a></li>
             <li><a href="#prevencion" class="hover:text-tonatico-orange transition-colors">Cultura de la Prevención</a></li>
             <li><a href="#programa-lluvias" class="hover:text-tonatico-orange transition-colors">Programa Especial de Lluvias 2026</a></li>
+            <li><a href="#temporada" class="hover:text-tonatico-orange transition-colors">Temporada Invernal 2026-2027</a></li>
             <li><a href="#emergencias" class="hover:text-tonatico-orange transition-colors">Atención a Emergencias y Contacto</a></li>
           </ul>
         </div>
@@ -1948,6 +2008,12 @@
               </a>
               <a href="https://cgproteccioncivil.edomex.gob.mx" target="_blank" rel="noopener noreferrer" class="text-tonatico-orange hover:underline font-medium">
                 cgproteccioncivil.edomex.gob.mx
+              </a>
+              <a href="https://atlasderiesgo.edomex.gob.mx/atlas/" target="_blank" rel="noopener noreferrer" class="text-tonatico-orange hover:underline font-medium">
+                Atlas de Riesgos del Estado de México
+              </a>
+              <a href="http://www.atlasnacionalderiesgos.gob.mx/" target="_blank" rel="noopener noreferrer" class="text-tonatico-orange hover:underline font-medium">
+                Atlas Nacional de Riesgos
               </a>
             </div>
           </div>
