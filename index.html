@@ -151,6 +151,8 @@
       transition: all 0.3s ease;
     }
     .carrusel-dot.is-on { width: 28px; background: var(--dot-acc, #D96B27); }
+    /* Menú móvil desplazable para que todos los accesos sean visibles en pantallas pequeñas */
+    #mobileMenu { max-height: calc(100vh - 5rem); overflow-y: auto; -webkit-overflow-scrolling: touch; }
     @media (prefers-reduced-motion: reduce) {
       .carrusel-card, .carrusel-dot { transition: none; }
     }
@@ -247,17 +249,20 @@
           <a href="#consulta" class="px-1.5 xl:px-2 py-2 rounded-xl whitespace-nowrap text-[13px] font-semibold text-tonatico-charcoal hover:text-tonatico-orange hover:bg-orange-50 transition-colors">
             Consulta
           </a>
-          <a href="#prevencion" class="px-1.5 xl:px-2 py-2 rounded-xl whitespace-nowrap text-[13px] font-semibold text-tonatico-charcoal hover:text-tonatico-orange hover:bg-orange-50 transition-colors">
-            Prevención
-          </a>
-          <a href="#programa-lluvias" class="px-1.5 xl:px-2 py-2 rounded-xl whitespace-nowrap text-[13px] font-semibold text-tonatico-charcoal hover:text-tonatico-orange hover:bg-orange-50 transition-colors">
-            Lluvias 2026
+          <a href="#temporada" class="px-1.5 xl:px-2 py-2 rounded-xl whitespace-nowrap text-[13px] font-semibold text-tonatico-charcoal hover:text-tonatico-orange hover:bg-orange-50 transition-colors">
+            Invernal
           </a>
           <a href="#servicios" class="px-1.5 xl:px-2 py-2 rounded-xl whitespace-nowrap text-[13px] font-semibold text-tonatico-charcoal hover:text-tonatico-orange hover:bg-orange-50 transition-colors">
             Servicios
           </a>
           <a href="#tramites" class="px-1.5 xl:px-2 py-2 rounded-xl whitespace-nowrap text-[13px] font-semibold text-tonatico-charcoal hover:text-tonatico-orange hover:bg-orange-50 transition-colors">
             Trámites
+          </a>
+          <a href="#prevencion" class="px-1.5 xl:px-2 py-2 rounded-xl whitespace-nowrap text-[13px] font-semibold text-tonatico-charcoal hover:text-tonatico-orange hover:bg-orange-50 transition-colors">
+            Prevención
+          </a>
+          <a href="#programa-lluvias" class="px-1.5 xl:px-2 py-2 rounded-xl whitespace-nowrap text-[13px] font-semibold text-tonatico-charcoal hover:text-tonatico-orange hover:bg-orange-50 transition-colors">
+            Lluvias
           </a>
 
           <!-- Botón destacado de llamada directa en Navbar -->
@@ -306,24 +311,47 @@
         Enfoque GIR y Marco de Sendai
       </a>
       <a href="#consulta" onclick="cerrarMenuMovil()" class="block px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange">
-        Consulta Ciudadana
+        Consulta Ciudadana y Marco Normativo
       </a>
-      <button type="button" onclick="cerrarMenuMovil(); abrirModulo('atlas');" class="w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange flex items-center justify-between">
-        <span>Atlas de Riesgos 2026</span>
-        <span class="text-xs font-medium bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">Disponible</span>
-      </button>
-      <button type="button" onclick="cerrarMenuMovil(); abrirModulo('reglamento');" class="w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange flex items-center justify-between">
-        <span>Reglamento Municipal</span>
-        <span class="text-xs font-medium bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">En proceso</span>
-      </button>
+
+      <!-- Accesos directos a los 4 instrumentos del carrete -->
+      <div class="pt-1 pb-1 border-t border-b border-gray-100 space-y-1">
+        <p class="px-4 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-gray-500">Instrumentos Oficiales</p>
+        <button type="button" onclick="cerrarMenuMovil(); abrirModulo('atlas');" class="w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange flex items-center justify-between gap-2">
+          <span>Atlas de Riesgos 2026</span>
+          <span class="text-xs font-medium bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full shrink-0">Disponible</span>
+        </button>
+        <button type="button" onclick="cerrarMenuMovil(); abrirModulo('reglamento');" class="w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange flex items-center justify-between gap-2">
+          <span>Reglamento Municipal</span>
+          <span class="text-xs font-medium bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full shrink-0">En proceso</span>
+        </button>
+        <button type="button" onclick="cerrarMenuMovil(); abrirModulo('programaMunicipal');" class="w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange flex items-center justify-between gap-2">
+          <span>Programa Municipal</span>
+          <span class="text-xs font-medium bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full shrink-0">Pueblo Mágico</span>
+        </button>
+        <button type="button" onclick="cerrarMenuMovil(); abrirModulo('bandoMunicipal');" class="w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange flex items-center justify-between gap-2">
+          <span>Bando Municipal Tonatico 2026</span>
+          <span class="text-xs font-medium bg-sky-100 text-sky-800 px-2.5 py-0.5 rounded-full shrink-0">Vigente</span>
+        </button>
+      </div>
+
+      <a href="#clima" onclick="cerrarMenuMovil()" class="block px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange">
+        Pronóstico del clima
+      </a>
+      <a href="#atlas-riesgos" onclick="cerrarMenuMovil()" class="block px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange">
+        Atlas Estatal y Nacional
+      </a>
+      <a href="#temporada" onclick="cerrarMenuMovil()" class="block px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange">
+        Temporada Invernal 2026-2027
+      </a>
+      <a href="#servicios" onclick="cerrarMenuMovil()" class="block px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange">
+        Atención Prehospitalaria, Bomberos y Rescate
+      </a>
       <a href="#ubicacion" onclick="cerrarMenuMovil()" class="block px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange">
         Ubicación de la coordinación
       </a>
       <a href="#tramites" onclick="cerrarMenuMovil()" class="block px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange">
         Trámites
-      </a>
-      <a href="#servicios" onclick="cerrarMenuMovil()" class="block px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange">
-        Atención Prehospitalaria, Bomberos y Rescate
       </a>
       <a href="#prevencion" onclick="cerrarMenuMovil()" class="block px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange">
         Cultura de la Prevención
@@ -331,8 +359,11 @@
       <a href="#programa-lluvias" onclick="cerrarMenuMovil()" class="block px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange">
         Programa Especial de Lluvias 2026
       </a>
-      <a href="#temporada" onclick="cerrarMenuMovil()" class="block px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange">
-        Temporada Invernal 2026-2027
+      <a href="#emergencias" onclick="cerrarMenuMovil()" class="block px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange">
+        Atención a Emergencias y Contacto
+      </a>
+      <a href="aviso-de-privacidad.html" onclick="cerrarMenuMovil()" class="block px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange">
+        Aviso de privacidad
       </a>
 
       <!-- Botones grandes de llamada directa en móvil -->
@@ -965,7 +996,7 @@
     </section>
 
     <!-- ===================================================================
-         SECCIÓN PRINCIPAL DE CONSULTA CIUDADANA (3 TARJETAS)
+         SECCIÓN PRINCIPAL DE CONSULTA CIUDADANA (4 TARJETAS)
     =================================================================== -->
     <section id="consulta" class="py-16 sm:py-20 bg-white border-b border-gray-200 overflow-hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1098,6 +1129,41 @@
             </button>
           </article>
 
+          <!-- Tarjeta 4: Bando Municipal Tonatico 2026 -->
+          <article class="carrusel-card">
+            <div>
+              <div class="carrusel-header carrusel-header--sky">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full mb-3">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                  Vigente 2026
+                </span>
+                <h3 class="text-2xl font-extrabold leading-tight">Bando Municipal Tonatico 2026</h3>
+                <p class="text-xs text-sky-100 mt-1">Ordenamiento municipal vigente</p>
+              </div>
+
+              <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                Norma la organización política y administrativa del municipio, así como los derechos, obligaciones y disposiciones de convivencia y seguridad en Tonatico.
+              </p>
+
+              <ul class="space-y-2.5 text-sm text-gray-700 border-t border-gray-100 pt-4 mb-6">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-sky-700 mt-1.5 shrink-0"></span>
+                  <span>Disposiciones generales de orden público y buen gobierno.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-sky-700 mt-1.5 shrink-0"></span>
+                  <span>Lineamientos municipales de seguridad y protección civil.</span>
+                </li>
+              </ul>
+            </div>
+
+            <button type="button" onclick="abrirModulo('bandoMunicipal')"
+              class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-sky-700 text-white font-bold text-sm shadow-sm hover:bg-sky-800 transition-all">
+              <span>Consultar Bando 2026</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+            </button>
+          </article>
+
         </div>
 
         <p class="sm:hidden text-center text-xs text-gray-500 mt-1">Desliza para ver los instrumentos</p>
@@ -1105,6 +1171,7 @@
           <button type="button" data-index="0" class="carrusel-dot is-on" aria-label="Atlas de Riesgos 2026"></button>
           <button type="button" data-index="1" class="carrusel-dot" aria-label="Reglamento Municipal"></button>
           <button type="button" data-index="2" class="carrusel-dot" aria-label="Programa Municipal"></button>
+          <button type="button" data-index="3" class="carrusel-dot" aria-label="Bando Municipal Tonatico 2026"></button>
         </div>
       </div>
 
@@ -2165,6 +2232,12 @@
                 Programa Municipal (Pueblo Mágico)
               </button>
             </li>
+            <li>
+              <button type="button" onclick="abrirModulo('bandoMunicipal')" class="hover:text-tonatico-orange transition-colors text-left">
+                Bando Municipal Tonatico 2026
+              </button>
+            </li>
+            <li><a href="#clima" class="hover:text-tonatico-orange transition-colors">Pronóstico del clima</a></li>
             <li><a href="#ubicacion" class="hover:text-tonatico-orange transition-colors">Ubicación</a></li>
             <li><a href="#tramites" class="hover:text-tonatico-orange transition-colors">Trámites</a></li>
             <li><a href="aviso-de-privacidad.html" class="hover:text-tonatico-orange transition-colors">Aviso de privacidad</a></li>
@@ -2406,6 +2479,16 @@
         nota: 'El documento se abrirá en una nueva pestaña.',
         textoBoton: 'Abrir Programa Municipal',
         url: 'https://drive.google.com/file/d/1polongLvKeK4N9Tb4Z06bE2tsYAWc7az/view?usp=drivesdk',
+        nuevaPestana: true
+      },
+      bandoMunicipal: {
+        nombre: 'Bando Municipal 2026',
+        tipo: 'aviso',
+        tituloAviso: 'Bando Municipal de Tonatico 2026',
+        mensaje: 'Consulta el Bando Municipal de Tonatico 2026, ordenamiento vigente que regula la organización municipal, la convivencia ciudadana y las disposiciones de seguridad y protección civil.',
+        nota: 'El documento se abrirá en una nueva pestaña.',
+        textoBoton: 'Abrir Bando Municipal 2026',
+        url: 'https://drive.google.com/file/d/1kkUH1lNFXDMB4kdL17jy9wBL1G2VbRDt/view?usp=drivesdk',
         nuevaPestana: true
       }
     };
