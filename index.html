@@ -174,7 +174,7 @@
 <body class="bg-tonatico-surface text-tonatico-charcoal font-sans antialiased selection:bg-tonatico-orange selection:text-white">
 
   <!-- =====================================================================
-       FRANJA SUPERIOR INSTITUCIONAL (LÍNEA DIRECTA + 911)
+       FRANJA SUPERIOR INSTITUCIONAL (AVISO VACACIONAL + LÍNEA DIRECTA + 911)
   ===================================================================== -->
   <div class="bg-tonatico-charcoal text-white text-xs sm:text-sm py-2 px-4 border-b border-tonatico-gold/40">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
@@ -183,6 +183,20 @@
           <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           <span>H. Ayuntamiento de Tonatico, Estado de México · Administración <strong>2025-2027</strong></span>
         </div>
+
+        <!-- Botón interactivo para reabrir el Aviso de Periodo Vacacional 2026 -->
+        <button
+          type="button"
+          onclick="abrirAvisoVacacional()"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/20 border border-white/25 text-amber-200 hover:text-white font-semibold text-xs transition-colors focus:outline-none focus:ring-2 focus:ring-tonatico-orange"
+          aria-label="Abrir aviso de periodo vacacional 2026"
+        >
+          <span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-300 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-400"></span>
+          </span>
+          <span>Aviso: Periodo vacacional 2026</span>
+        </button>
       </div>
 
       <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
@@ -365,6 +379,10 @@
       <a href="aviso-de-privacidad.html" onclick="cerrarMenuMovil()" class="block px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange">
         Aviso de privacidad
       </a>
+      <button type="button" onclick="cerrarMenuMovil(); abrirAvisoVacacional();" class="w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-amber-900 bg-amber-50 hover:bg-orange-50 border border-amber-200 flex items-center justify-between gap-2">
+        <span>Aviso: Periodo vacacional 2026</span>
+        <span class="w-2 h-2 rounded-full bg-tonatico-orange animate-pulse shrink-0"></span>
+      </button>
 
       <!-- Botones grandes de llamada directa en móvil -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
@@ -2313,6 +2331,114 @@
   </footer>
 
   <!-- =====================================================================
+       MODAL 0: AVISO DE PERIODO VACACIONAL 2026 (CARGA AUTOMÁTICA)
+  ===================================================================== -->
+  <div
+    id="modalPeriodoVacacional"
+    class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-tonatico-charcoal/75 backdrop-blur-sm animate-fade-in"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="vacacionalTitulo"
+    aria-describedby="vacacionalDescripcion"
+  >
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-orange-200 relative animate-slide-up">
+
+      <!-- Cinta superior institucional -->
+      <div class="h-1.5 -mx-6 sm:-mx-8 -mt-6 sm:-mt-8 mb-5 bg-gradient-to-r from-tonatico-bright via-tonatico-orange to-tonatico-deep rounded-t-3xl"></div>
+
+      <!-- Botón de cierre (X) -->
+      <button
+        type="button"
+        onclick="cerrarAvisoVacacional()"
+        class="absolute top-4 right-4 p-2 rounded-xl text-gray-400 hover:text-tonatico-charcoal hover:bg-gray-100 transition-colors"
+        aria-label="Cerrar aviso de periodo vacacional"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Ícono institucional -->
+      <div class="w-16 h-16 rounded-2xl bg-orange-100 text-tonatico-orange flex items-center justify-center mx-auto mb-4">
+        <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+        </svg>
+      </div>
+
+      <div class="text-center">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-tonatico-orange bg-orange-50 border border-orange-200 px-3 py-1 rounded-full mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-tonatico-orange animate-pulse"></span>
+          Aviso Institucional
+        </span>
+
+        <h3 id="vacacionalTitulo" class="text-2xl font-extrabold text-tonatico-charcoal mb-2 leading-tight">
+          Periodo Vacacional 2026
+        </h3>
+
+        <p id="vacacionalDescripcion" class="text-gray-600 text-sm sm:text-base leading-relaxed mb-4">
+          Se informa a la ciudadanía que el periodo vacacional de esta Coordinación Municipal inicia el <strong>lunes 21 de diciembre de 2026</strong>, reanudando labores el <strong>martes 5 de enero de 2027</strong>.
+        </p>
+
+        <!-- Fechas clave -->
+        <div class="grid grid-cols-2 gap-3 mb-4">
+          <div class="rounded-2xl bg-tonatico-surface border border-gray-200 px-3 py-3 text-center">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-gray-500">Inicio</p>
+            <p class="text-sm sm:text-base font-extrabold text-tonatico-charcoal mt-0.5">21 de diciembre 2026</p>
+          </div>
+          <div class="rounded-2xl bg-tonatico-surface border border-gray-200 px-3 py-3 text-center">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-gray-500">Regreso</p>
+            <p class="text-sm sm:text-base font-extrabold text-tonatico-orange mt-0.5">05 de enero 2027</p>
+          </div>
+        </div>
+
+        <!-- Estatus de Servicios Administrativos -->
+        <div class="rounded-2xl bg-amber-50 border border-amber-200 px-4 py-3 text-left mb-3">
+          <p class="text-xs font-bold text-amber-900 uppercase tracking-wide mb-1">Servicios administrativos</p>
+          <p class="text-xs sm:text-sm text-amber-900 leading-relaxed">
+            Durante este periodo, los <strong>servicios y trámites administrativos</strong> de esta Coordinación <strong>no estarán disponibles</strong>.
+          </p>
+        </div>
+
+        <!-- Estatus de Servicios Operativos 24/7 -->
+        <div class="rounded-2xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-left mb-5">
+          <p class="text-xs font-bold text-emerald-800 uppercase tracking-wide mb-1">Servicios operativos 24/7 activos</p>
+          <p class="text-xs sm:text-sm text-emerald-800 leading-relaxed">
+            Los servicios operativos de <strong>Atención Prehospitalaria, Rescate y Bomberos</strong> continúan a tu servicio de forma ininterrumpida en la línea directa <strong>721 141 0954</strong>.
+          </p>
+        </div>
+
+        <!-- Botones directos de llamada -->
+        <div class="grid grid-cols-2 gap-2.5 mb-4">
+          <a
+            href="tel:7211410954"
+            class="flex flex-col items-center justify-center gap-0.5 py-3 px-3 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 transition-colors shadow-sm"
+          >
+            <span class="text-[10px] font-semibold uppercase tracking-wide text-emerald-100">Línea directa Tonatico</span>
+            <span class="text-sm sm:text-base font-extrabold">721 141 0954</span>
+          </a>
+          <a
+            href="tel:911"
+            class="flex flex-col items-center justify-center gap-0.5 py-3 px-3 rounded-xl bg-tonatico-orange text-white hover:bg-tonatico-deep transition-colors shadow-sm"
+          >
+            <span class="text-[10px] font-semibold uppercase tracking-wide text-amber-100">Emergencias 24/7</span>
+            <span class="text-sm sm:text-base font-extrabold">911</span>
+          </a>
+        </div>
+
+        <!-- Botón de cierre -->
+        <button
+          id="btnVacacionalEntendido"
+          type="button"
+          onclick="cerrarAvisoVacacional()"
+          class="w-full py-3.5 px-6 rounded-xl bg-tonatico-charcoal hover:bg-gray-800 text-white font-bold text-base shadow-md transition-colors"
+        >
+          Entendido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
        MODAL 1: AVISO INFORMATIVO DINÁMICO (Reglamento y Programa Municipal)
   ===================================================================== -->
   <div
@@ -2471,6 +2597,13 @@
        LÓGICA JAVASCRIPT
   ===================================================================== -->
   <script>
+    /**
+     * Control del aviso de Periodo Vacacional 2026:
+     * false = Se muestra siempre al abrir o recargar la página.
+     * true  = Se muestra una sola vez por sesión (usando sessionStorage).
+     */
+    const MOSTRAR_VACACIONAL_UNA_VEZ_POR_SESION = false;
+
     /* Configuración de módulos de Consulta Ciudadana */
     const CONFIG_MODULOS = {
       atlas: {
@@ -2516,6 +2649,9 @@
     };
 
     /* ------------------------- Referencias DOM ------------------------- */
+    const modalPeriodoVacacional = document.getElementById('modalPeriodoVacacional');
+    const btnVacacionalEntendido = document.getElementById('btnVacacionalEntendido');
+
     const modalInfo         = document.getElementById('modalInfo');
     const modalSeccionBadge = document.getElementById('modalSeccionBadge');
     const modalTitulo       = document.getElementById('modalTitulo');
@@ -2539,7 +2675,7 @@
     const iconOpen      = document.getElementById('iconOpen');
     const iconClose     = document.getElementById('iconClose');
 
-    const MODALES = [modalInfo, modalAvisoAtlas];
+    const MODALES = [modalPeriodoVacacional, modalInfo, modalAvisoAtlas];
     let claveRequeridaActual = '';
 
     /* --------------------- Funciones de modales ----------------------- */
@@ -2685,6 +2821,26 @@
         if (e.target === modal) ocultarModal(modal);
       });
     });
+
+    /* ------------- Aviso de Periodo Vacacional 2026 ------------- */
+    function abrirAvisoVacacional() {
+      mostrarModal(modalPeriodoVacacional);
+      setTimeout(() => btnVacacionalEntendido.focus(), 50);
+    }
+
+    function cerrarAvisoVacacional() {
+      ocultarModal(modalPeriodoVacacional);
+    }
+
+    /* ------------------------- Arranque ------------------------- */
+    if (MOSTRAR_VACACIONAL_UNA_VEZ_POR_SESION) {
+      if (!sessionStorage.getItem('avisoVacacional2026Visto')) {
+        abrirAvisoVacacional();
+        sessionStorage.setItem('avisoVacacional2026Visto', '1');
+      }
+    } else {
+      abrirAvisoVacacional();
+    }
 
     /* --------------------- Cierre de modales -------------------------- */
     function cerrarModal() {
