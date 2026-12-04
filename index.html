@@ -1,91 +1,1648 @@
-<div
-  id="avisoConstruccion"
-  class="fixed inset-0 z-50 hidden items-center justify-center bg-tonatico-charcoal/75 backdrop-blur-sm p-4"
-  role="dialog"
-  aria-modal="true"
-  aria-labelledby="avisoTitulo"
-  aria-describedby="avisoTexto"
->
-  <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-gray-200 relative">
-    <button
-      type="button"
-      onclick="cerrarAvisoConstruccion()"
-      class="absolute top-4 right-4 p-2 rounded-xl text-gray-400 hover:text-tonatico-charcoal hover:bg-gray-100 transition-colors"
-      aria-label="Cerrar aviso"
-    >
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-      </svg>
-    </button>
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Protección Civil Tonatico | Coordinación Municipal, Ayuntamiento de Tonatico</title>
+  <meta name="description" content="Protección Civil de Tonatico, Estado de México: trámites, servicios y emergencias 24/7 al 911 o a la línea directa 721 141 0954." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://pcgirybtonatico.github.io/pctonatico/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pcgirybtonatico.github.io/pctonatico/" />
+  <meta property="og:site_name" content="Protección Civil Tonatico" />
+  <meta property="og:title" content="Protección Civil Tonatico" />
+  <meta property="og:description" content="Trámites, servicios y emergencias 24/7 de la Coordinación Municipal de Protección Civil de Tonatico." />
+  <meta property="og:image" content="https://pcgirybtonatico.github.io/pctonatico/logo-proteccion-civil.png" />
+  <meta property="og:image:alt" content="Logotipo de Protección Civil Tonatico" />
+  <meta property="og:locale" content="es_MX" />
+  <meta name="twitter:card" content="summary" />
 
-    <h3 class="text-lg font-extrabold text-tonatico-charcoal" id="avisoTitulo">
-      Sección en construcción
-    </h3>
-    <p class="mt-2 text-sm text-gray-600 leading-relaxed" id="avisoTexto">
-      Esta sección estará disponible próximamente.
-    </p>
-    <p class="mt-3 text-sm text-gray-700 leading-relaxed">
-      Para emergencias llama al <strong>911</strong> o a la línea directa
-      <a href="tel:7211410954" class="font-bold text-emerald-700 underline">721 141 0954</a>.
-    </p>
-    <div class="mt-4">
-      <button
-        type="button"
-        id="btnCerrarAvisoConstruccion"
-        onclick="cerrarAvisoConstruccion()"
-        class="w-full py-3.5 px-6 rounded-xl bg-tonatico-orange text-white font-bold hover:bg-tonatico-deep transition-colors"
-      >
-        Entendido
-      </button>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="tailwind.css" />
+
+  <style>
+    .hero-pattern {
+      background-color: #D96B27;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(184, 78, 20, 0.55) 0%, transparent 50%),
+        linear-gradient(135deg, #E87A24 0%, #D96B27 52%, #B84E14 100%);
+    }
+
+    @keyframes modalFadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes modalSlideUp {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-fade-in { animation: modalFadeIn 0.2s ease-out forwards; }
+    .animate-slide-up { animation: modalSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    .logo-oficial { display: block; flex-shrink: 0; width: auto; max-width: none; }
+    .logo-tonatico { height: 2.5rem; }
+    .logo-escudo { height: 2.75rem; filter: drop-shadow(0 1px 2px rgba(0,0,0,.15)); transition: transform .3s ease; }
+    a.group:hover .logo-escudo { transform: scale(1.05); }
+    @media (min-width: 1024px) { .logo-tonatico { height: 2.75rem; } .logo-escudo { height: 3rem; } }
+    .logo-hero { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+    .galeria-invierno { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 640px) { .galeria-invierno { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .galeria-invierno { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .galeria-invierno a { display: block; border-radius: 1.25rem; overflow: hidden; border: 1px solid #e5e7eb; background: #ffffff; box-shadow: 0 10px 25px -18px rgba(31, 41, 55, .35); transition: transform .3s ease, box-shadow .3s ease; }
+    .galeria-invierno a:hover, .galeria-invierno a:focus-visible { transform: translateY(-3px); box-shadow: 0 18px 32px -20px rgba(31, 41, 55, .45); }
+    .galeria-invierno img { display: block; width: 100%; height: auto; }
+
+    .carrusel-wrap { position: relative; max-width: 80rem; margin: 0 auto; }
+    .carrusel-track {
+      display: flex; gap: 1rem; overflow-x: auto;
+      scroll-snap-type: x mandatory; scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch; -ms-overflow-style: none; scrollbar-width: none;
+      padding-top: 0.75rem; padding-bottom: 1.75rem;
+      padding-left: calc(50% - min(42vw, 195px));
+      padding-right: calc(50% - min(42vw, 195px));
+    }
+    .carrusel-track::-webkit-scrollbar { display: none; }
+    .carrusel-card {
+      flex: 0 0 min(84vw, 390px); scroll-snap-align: center; scroll-snap-stop: always;
+      background: #ffffff; border: 1px solid #e5e7eb; border-radius: 1.5rem; padding: 1.25rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+      transform: scale(0.91); opacity: 0.48; cursor: pointer;
+    }
+    @media (min-width: 640px) { .carrusel-card { padding: 1.5rem; } }
+    .carrusel-card.is-active { transform: scale(1); opacity: 1; cursor: default; box-shadow: 0 22px 45px -12px rgba(31, 41, 55, 0.18); }
+    .carrusel-header { border-radius: 1rem; color: #ffffff; padding: 1.25rem; text-align: center; margin-bottom: 1.25rem; }
+    .carrusel-header--orange { background: linear-gradient(135deg, #E06D1F, #B84E14); }
+    .carrusel-header--charcoal { background: linear-gradient(135deg, #1F2937, #111827); }
+    .carrusel-header--emerald { background: linear-gradient(135deg, #059669, #065f46); }
+    .carrusel-header--sky { background: linear-gradient(135deg, #0284c7, #075985); }
+    .carrusel-header--rose { background: linear-gradient(135deg, #e11d48, #991b1b); }
+    .carrusel-btn {
+      display: none; align-items: center; justify-content: center;
+      width: 2.75rem; height: 2.75rem; border-radius: 9999px; background: #ffffff;
+      border: 1px solid #e5e7eb; color: #1F2937;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12);
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 10; cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .carrusel-btn:hover { background: #fff7ed; color: #D96B27; }
+    .carrusel-btn--prev { left: 1rem; }
+    .carrusel-btn--next { right: 1rem; }
+    @media (min-width: 768px) { .carrusel-btn { display: flex; } }
+    .carrusel-dots { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 0.5rem; }
+    .carrusel-dot {
+      height: 10px; width: 10px; border-radius: 9999px; background: #cbd5e1;
+      border: 0; padding: 0; cursor: pointer; transition: all 0.3s ease;
+    }
+    .carrusel-dot.is-on { width: 28px; background: var(--dot-acc, #D96B27); }
+
+    #mobileMenu { max-height: calc(100vh - 5rem); overflow-y: auto; -webkit-overflow-scrolling: touch; }
+
+    /* ===== Etiquetas "En construcción / En mantenimiento" (sin JS) ===== */
+    .badge-construccion,
+    .badge-mantenimiento {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em;
+      padding: 2px 8px; border-radius: 9999px; white-space: nowrap; line-height: 1.3;
+    }
+    .badge-construccion { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+    .badge-mantenimiento { background: #E0F2FE; color: #075985; border: 1px solid #7DD3FC; }
+    .item-en-obras { opacity: .75; cursor: default; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .carrusel-card, .carrusel-dot { transition: none; }
+    }
+  </style>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "GovernmentOffice",
+    "name": "Coordinación Municipal de Protección Civil, Gestión Integral del Riesgo y Bomberos de Tonatico",
+    "telephone": "+52-721-141-0954",
+    "email": "proteccion.civil@tonatico.gob.mx",
+    "url": "https://pcgirybtonatico.github.io/pctonatico/",
+    "parentOrganization": { "@type": "GovernmentOrganization", "name": "H. Ayuntamiento de Tonatico" },
+    "areaServed": { "@type": "AdministrativeArea", "name": "Tonatico, Estado de México" }
+  }
+  </script>
+</head>
+<body class="bg-tonatico-surface text-tonatico-charcoal font-sans antialiased selection:bg-tonatico-orange selection:text-white">
+
+  <!-- ===================== FRANJA SUPERIOR ===================== -->
+  <div class="bg-tonatico-charcoal text-white text-xs sm:text-sm py-2 px-4 border-b border-tonatico-gold/40">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-gray-200">
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>H. Ayuntamiento de Tonatico, Estado de México · Administración <strong>2025-2027</strong></span>
+        </div>
+
+        <button type="button" onclick="abrirAvisoVacacional()"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/20 border border-white/25 text-amber-200 hover:text-white font-semibold text-xs transition-colors focus:outline-none focus:ring-2 focus:ring-tonatico-orange"
+          aria-label="Abrir aviso de periodo vacacional 2026">
+          <span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-300 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-400"></span>
+          </span>
+          <span>Aviso: Periodo vacacional 2026</span>
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <a href="tel:7211410954" class="inline-flex items-center gap-1.5 font-bold text-emerald-300 hover:text-emerald-200 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5A2.25 2.25 0 008.25 22.5h7.5A2.25 2.25 0 0018 20.25V3.75A2.25 2.25 0 0015.75 1.5H13.5m-2.25 0V3h4.5V1.5M9 18.75h6" />
+          </svg>
+          <span>Línea directa Tonatico: <strong class="underline decoration-emerald-400/60 underline-offset-2">721 141 0954</strong></span>
+        </a>
+        <a href="tel:911" class="inline-flex items-center gap-1.5 font-semibold text-amber-300 hover:text-amber-200 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+          </svg>
+          <span>Emergencias 24/7: <strong>911</strong></span>
+        </a>
+      </div>
     </div>
   </div>
-</div>
 
-<script>
-  (function () {
-    const modal = document.getElementById('avisoConstruccion');
-    const tituloEl = document.getElementById('avisoTitulo');
-    const textoEl = document.getElementById('avisoTexto');
-    const btnCerrar = document.getElementById('btnCerrarAvisoConstruccion');
-    if (!modal || !tituloEl || !textoEl || !btnCerrar) return;
+  <!-- ===================== HEADER ===================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 lg:h-24 gap-3">
+        <a href="#inicio" class="flex items-center gap-2.5 sm:gap-4 focus:outline-none group shrink-0" aria-label="Inicio Protección Civil Tonatico">
+          <img src="logo-tonatico.png" alt="Tonatico, Gobierno en Movimiento 2025-2027" class="logo-oficial logo-tonatico" />
+          <div class="h-10 sm:h-12 w-px bg-gray-200 hidden sm:block"></div>
+          <div class="flex items-center gap-2">
+            <img src="logo-proteccion-civil.png" alt="Escudo de Protección Civil Tonatico" class="logo-oficial logo-escudo" />
+            <div class="hidden xl:flex flex-col leading-tight max-w-[205px]">
+              <span class="text-[10.5px] font-extrabold text-tonatico-orange tracking-tight uppercase">Coordinación Municipal de Protección Civil</span>
+              <span class="h-[1.5px] w-full bg-tonatico-gold/60 my-1"></span>
+              <span class="text-[9.5px] font-semibold text-tonatico-charcoal">Gestión Integral del Riesgo y Bomberos</span>
+              <span class="text-[9px] text-gray-500">Tonatico, Estado de México</span>
+            </div>
+          </div>
+        </a>
 
-    function syncBodyScroll() {
-      const hayOtroModalAbierto = Array.from(document.querySelectorAll('[role="dialog"]')).some(
-        (dlg) => dlg !== modal && !dlg.classList.contains('hidden')
-      );
-      if (!hayOtroModalAbierto) {
-        document.body.classList.remove('overflow-hidden');
+        <nav class="hidden lg:flex items-center gap-0.5" aria-label="Navegación principal">
+          <a href="#inicio" class="px-1.5 xl:px-2 py-2 rounded-xl whitespace-nowrap text-[13px] font-semibold text-tonatico-charcoal hover:text-tonatico-orange hover:bg-orange-50 transition-colors">Inicio</a>
+          <a href="#identidad" class="px-1.5 xl:px-2 py-2 rounded-xl whitespace-nowrap text-[13px] font-semibold text-tonatico-charcoal hover:text-tonatico-orange hover:bg-orange-50 transition-colors">Nosotros</a>
+          <a href="#gir" class="px-1.5 xl:px-2 py-2 rounded-xl whitespace-nowrap text-[13px] font-semibold text-tonatico-charcoal hover:text-tonatico-orange hover:bg-orange-50 transition-colors">Enfoque GIR</a>
+          <a href="#consulta" class="px-1.5 xl:px-2 py-2 rounded-xl whitespace-nowrap text-[13px] font-semibold text-tonatico-charcoal hover:text-tonatico-orange hover:bg-orange-50 transition-colors">Consulta</a>
+          <a href="#temporada" class="px-1.5 xl:px-2 py-2 rounded-xl whitespace-nowrap text-[13px] font-semibold text-tonatico-charcoal hover:text-tonatico-orange hover:bg-orange-50 transition-colors">Invernal</a>
+          <a href="#servicios" class="px-1.5 xl:px-2 py-2 rounded-xl whitespace-nowrap text-[13px] font-semibold text-tonatico-charcoal hover:text-tonatico-orange hover:bg-orange-50 transition-colors">Servicios</a>
+          <a href="#tramites" class="px-1.5 xl:px-2 py-2 rounded-xl whitespace-nowrap text-[13px] font-semibold text-tonatico-charcoal hover:text-tonatico-orange hover:bg-orange-50 transition-colors">Trámites</a>
+          <a href="#prevencion" class="px-1.5 xl:px-2 py-2 rounded-xl whitespace-nowrap text-[13px] font-semibold text-tonatico-charcoal hover:text-tonatico-orange hover:bg-orange-50 transition-colors">Prevención</a>
+          <a href="#programa-lluvias" class="px-1.5 xl:px-2 py-2 rounded-xl whitespace-nowrap text-[13px] font-semibold text-tonatico-charcoal hover:text-tonatico-orange hover:bg-orange-50 transition-colors">Lluvias</a>
+          <a href="https://pcgirybtonatico.github.io/aula_virtual_cmpcgirybt/" target="_blank" rel="noopener noreferrer"
+            class="px-2.5 py-2 rounded-xl whitespace-nowrap text-[13px] font-extrabold bg-tonatico-orange text-white hover:bg-tonatico-deep shadow-sm transition-all">Aula Virtual</a>
+
+          <div class="flex items-center gap-2 ml-2">
+            <a href="tel:7211410954"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-extrabold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm hover:shadow transition-all whitespace-nowrap"
+              title="Llamar a la línea directa de Protección Civil Tonatico">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+              </svg>
+              <span class="sr-only">Llamar a Protección Civil: 721 141 0954</span>
+            </a>
+          </div>
+        </nav>
+
+        <button id="mobileMenuBtn" type="button"
+          class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange focus:outline-none focus:ring-2 focus:ring-tonatico-orange transition-colors"
+          aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menú de navegación">
+          <svg id="iconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+          <svg id="iconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- MENÚ MÓVIL -->
+    <div id="mobileMenu" class="lg:hidden hidden border-t border-gray-200 bg-white px-4 pt-3 pb-5 space-y-1.5 shadow-lg">
+      <a href="#inicio" onclick="cerrarMenuMovil()" class="block px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange">Inicio</a>
+      <a href="#identidad" onclick="cerrarMenuMovil()" class="block px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange">Nosotros · Misión, Valores e Historia</a>
+      <a href="#gir" onclick="cerrarMenuMovil()" class="block px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange">Enfoque GIR y Marco de Sendai</a>
+      <a href="#consulta" onclick="cerrarMenuMovil()" class="block px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange">Consulta Ciudadana y Marco Normativo</a>
+
+      <a href="https://pcgirybtonatico.github.io/aula_virtual_cmpcgirybt/" target="_blank" rel="noopener noreferrer" onclick="cerrarMenuMovil()"
+        class="flex items-center justify-between gap-2 px-4 py-3.5 rounded-xl text-base font-extrabold bg-gradient-to-r from-tonatico-bright via-tonatico-orange to-tonatico-deep text-white shadow-md">
+        <span>Aula Virtual de Protección Civil</span>
+        <span class="text-xs font-extrabold bg-amber-400 text-tonatico-charcoal px-2.5 py-0.5 rounded-full shrink-0">Capacitación</span>
+      </a>
+
+      <div class="pt-1 pb-1 border-t border-b border-gray-100 space-y-1">
+        <p class="px-4 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-gray-500">Instrumentos Oficiales</p>
+        <button type="button" onclick="cerrarMenuMovil(); abrirModulo('atlas');" class="w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange flex items-center justify-between gap-2">
+          <span>Atlas de Riesgos 2026</span>
+          <span class="text-xs font-medium bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full shrink-0">Disponible</span>
+        </button>
+        <button type="button" onclick="cerrarMenuMovil(); abrirModulo('reglamento');" class="w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange flex items-center justify-between gap-2">
+          <span>Reglamento Municipal</span>
+          <span class="text-xs font-medium bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full shrink-0">En proceso</span>
+        </button>
+        <button type="button" onclick="cerrarMenuMovil(); abrirModulo('programaMunicipal');" class="w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange flex items-center justify-between gap-2">
+          <span>Programa Municipal</span>
+          <span class="text-xs font-medium bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full shrink-0">Pueblo Mágico</span>
+        </button>
+        <button type="button" onclick="cerrarMenuMovil(); abrirModulo('bandoMunicipal');" class="w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange flex items-center justify-between gap-2">
+          <span>Bando Municipal Tonatico 2026</span>
+          <span class="text-xs font-medium bg-sky-100 text-sky-800 px-2.5 py-0.5 rounded-full shrink-0">Vigente</span>
+        </button>
+      </div>
+
+      <a href="#clima" onclick="cerrarMenuMovil()" class="block px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange">Pronóstico del clima</a>
+      <a href="#atlas-riesgos" onclick="cerrarMenuMovil()" class="block px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange">Atlas Estatal y Nacional</a>
+      <a href="#temporada" onclick="cerrarMenuMovil()" class="block px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange">Temporada Invernal 2026-2027</a>
+      <a href="#servicios" onclick="cerrarMenuMovil()" class="block px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange">Atención Prehospitalaria, Bomberos y Rescate</a>
+      <a href="#ubicacion" onclick="cerrarMenuMovil()" class="block px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange">Ubicación de la coordinación</a>
+      <a href="#tramites" onclick="cerrarMenuMovil()" class="block px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange">Trámites</a>
+      <a href="#prevencion" onclick="cerrarMenuMovil()" class="block px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange">Cultura de la Prevención</a>
+      <a href="#programa-lluvias" onclick="cerrarMenuMovil()" class="block px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange">Programa Especial de Lluvias 2026</a>
+      <a href="#emergencias" onclick="cerrarMenuMovil()" class="block px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange">Atención a Emergencias y Contacto</a>
+      <a href="aviso-de-privacidad.html" onclick="cerrarMenuMovil()" class="block px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange">Aviso de privacidad</a>
+
+      <button type="button" onclick="cerrarMenuMovil(); abrirAvisoVacacional();" class="w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-amber-900 bg-amber-50 hover:bg-orange-50 border border-amber-200 flex items-center justify-between gap-2">
+        <span>Aviso: Periodo vacacional 2026</span>
+        <span class="w-2 h-2 rounded-full bg-tonatico-orange animate-pulse shrink-0"></span>
+      </button>
+
+      <!-- Filas informativas: NO son enlaces, no navegan -->
+      <p class="px-4 pt-3 pb-1 text-xs font-bold uppercase tracking-wider text-gray-500">Próximamente</p>
+      <div class="item-en-obras flex items-center justify-between gap-2 px-4 py-3 rounded-xl text-base font-semibold text-gray-500 bg-gray-50 border border-gray-200">
+        <span>Alertas tempranas</span>
+        <span class="badge-construccion">En construcción</span>
+      </div>
+      <div class="item-en-obras flex items-center justify-between gap-2 px-4 py-3 rounded-xl text-base font-semibold text-gray-500 bg-gray-50 border border-gray-200">
+        <span>Aprendamos jugando (niños)</span>
+        <span class="badge-construccion">En construcción</span>
+      </div>
+      <div class="item-en-obras flex items-center justify-between gap-2 px-4 py-3 rounded-xl text-base font-semibold text-gray-500 bg-gray-50 border border-gray-200">
+        <span>Mapa de refugios temporales</span>
+        <span class="badge-construccion">En construcción</span>
+      </div>
+      <div class="item-en-obras flex items-center justify-between gap-2 px-4 py-3 rounded-xl text-base font-semibold text-gray-500 bg-gray-50 border border-gray-200">
+        <span>Directorio de unidades internas</span>
+        <span class="badge-mantenimiento">En mantenimiento</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+        <a href="tel:7211410954" onclick="cerrarMenuMovil()" class="flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl text-base font-extrabold text-center bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+          </svg>
+          <span>Línea directa: 721 141 0954</span>
+        </a>
+        <a href="tel:911" onclick="cerrarMenuMovil()" class="flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl text-base font-extrabold text-center bg-tonatico-orange text-white hover:bg-tonatico-deep shadow-sm">
+          <span>Emergencias · 911</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== HERO ===================== -->
+    <section id="inicio" class="hero-pattern relative overflow-hidden text-white">
+      <div class="absolute inset-0 opacity-10 pointer-events-none" aria-hidden="true">
+        <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="tonaticoGeoPattern" width="72" height="72" patternUnits="userSpaceOnUse">
+              <circle cx="36" cy="36" r="14" fill="none" stroke="white" stroke-width="1.2" />
+              <path d="M36 8 L44 28 L64 36 L44 44 L36 64 L28 44 L8 36 L28 28 Z" fill="none" stroke="white" stroke-width="1" />
+              <circle cx="36" cy="36" r="3" fill="white" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#tonaticoGeoPattern)" />
+        </svg>
+      </div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-22 lg:py-26">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-8 space-y-6">
+            <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/25 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide">
+              <span class="w-2 h-2 rounded-full bg-amber-300"></span>
+              <span>Tonatico, Estado de México · Gobierno en Movimiento 2025-2027</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+              Coordinación Municipal de Protección Civil
+            </h1>
+
+            <p class="text-lg sm:text-xl font-semibold text-amber-100">
+              Gestión Integral del Riesgo y Bomberos · Tonatico, Estado de México
+            </p>
+
+            <p class="text-base sm:text-lg text-white/90 max-w-2xl leading-relaxed">
+              Trabajamos de manera permanente para salvaguardar la vida, el patrimonio y el entorno de las familias tonatiquenses mediante la prevención, la atención oportuna de emergencias y la cultura de la autoprotección.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="tel:7211410954" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-emerald-500 text-white border-2 border-emerald-300/60 font-extrabold text-sm sm:text-base shadow-xl hover:bg-emerald-400 hover:-translate-y-0.5 transition-all">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                </svg>
+                <span>Línea directa: 721 141 0954</span>
+              </a>
+
+              <button type="button" onclick="abrirModulo('atlas')" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white text-tonatico-deep font-bold text-sm sm:text-base shadow-lg hover:bg-orange-50 hover:-translate-y-0.5 transition-all">
+                <svg class="w-5 h-5 text-tonatico-orange" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z" />
+                </svg>
+                <span>Atlas de Riesgos 2026</span>
+              </button>
+
+              <button type="button" onclick="abrirModulo('reglamento')" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-tonatico-charcoal/85 backdrop-blur-sm text-white border border-white/25 font-bold text-sm sm:text-base shadow-md hover:bg-tonatico-charcoal hover:-translate-y-0.5 transition-all">
+                <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                </svg>
+                <span>Reglamento Municipal</span>
+              </button>
+
+              <button type="button" onclick="abrirModulo('programaMunicipal')" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white text-tonatico-deep font-bold text-sm sm:text-base shadow-lg hover:bg-orange-50 hover:-translate-y-0.5 transition-all">
+                <svg class="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                </svg>
+                <span>Programa Municipal</span>
+              </button>
+
+              <button type="button" onclick="abrirModulo('bandoMunicipal')" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-sky-700 text-white border border-white/25 font-bold text-sm sm:text-base shadow-md hover:bg-sky-800 hover:-translate-y-0.5 transition-all">
+                <svg class="w-5 h-5 text-sky-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0012 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 01-2.031.352 5.988 5.988 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.971zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 01-2.031.352 5.989 5.989 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.971z" />
+                </svg>
+                <span>Bando Municipal 2026</span>
+              </button>
+
+              <a href="https://pcgirybtonatico.github.io/aula_virtual_cmpcgirybt/" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-xl bg-tonatico-charcoal text-white border border-white/25 font-extrabold text-sm sm:text-base shadow-xl hover:bg-gray-800 hover:-translate-y-0.5 transition-all">
+                <svg class="w-5 h-5 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5" />
+                </svg>
+                <span>Aula Virtual</span>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider bg-amber-400 text-tonatico-charcoal px-2 py-0.5 rounded-full">Nuevo</span>
+              </a>
+
+              <a href="tel:911" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-amber-400 text-tonatico-charcoal font-extrabold text-sm sm:text-base shadow-md hover:bg-amber-300 hover:-translate-y-0.5 transition-all">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                </svg>
+                <span>Emergencias 911</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 flex justify-center lg:justify-end">
+            <div class="bg-white/10 backdrop-blur-md border border-white/25 rounded-3xl p-6 sm:p-7 max-w-sm w-full text-center shadow-2xl">
+              <div class="mx-auto w-28 h-28 sm:w-32 sm:h-32 bg-white rounded-full p-2 shadow-xl flex items-center justify-center mb-4">
+                <img src="logo-proteccion-civil.png" alt="Escudo de Protección Civil Tonatico" class="logo-hero" />
+              </div>
+              <p class="text-sm font-bold uppercase tracking-wider text-amber-200">Servicio y Prevención</p>
+              <p class="text-xs sm:text-sm text-white/90 mt-1">Cuerpo de Protección Civil y Bomberos al servicio de la ciudadanía las 24 horas.</p>
+
+              <a href="tel:7211410954" class="mt-4 block rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white py-3 px-4 shadow-lg transition-all">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-100">Línea directa Tonatico</p>
+                <p class="text-xl sm:text-2xl font-extrabold tracking-tight">721 141 0954</p>
+              </a>
+
+              <div class="mt-3 pt-3 border-t border-white/20 grid grid-cols-2 gap-3 text-center">
+                <div class="bg-white/10 rounded-xl py-2 px-3">
+                  <p class="text-lg font-extrabold">24/7</p>
+                  <p class="text-[11px] text-amber-100">Atención continua</p>
+                </div>
+                <a href="tel:911" class="bg-white/10 hover:bg-white/20 rounded-xl py-2 px-3 transition-colors">
+                  <p class="text-lg font-extrabold">911</p>
+                  <p class="text-[11px] text-amber-100">Línea de auxilio</p>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== IDENTIDAD ===================== -->
+    <section id="identidad" class="py-16 sm:py-20 bg-tonatico-surface border-b border-gray-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-tonatico-orange bg-orange-100/80 border border-orange-200 px-3.5 py-1 rounded-full mb-3">Identidad Institucional</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-tonatico-charcoal tracking-tight">Misión, Valores y Reseña Histórica</h2>
+          <p class="mt-3 text-gray-600 text-base sm:text-lg">Conoce los principios que rigen nuestro servicio público y la evolución histórica de la protección civil en el municipio de Tonatico.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-14">
+          <div class="rounded-3xl bg-gradient-to-br from-tonatico-bright via-tonatico-orange to-tonatico-deep text-white p-7 sm:p-9 shadow-xl flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3.5 mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6 text-amber-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-widest text-amber-200">Propósito</span>
+                  <h3 class="text-2xl font-extrabold tracking-tight">Misión Institucional</h3>
+                </div>
+              </div>
+
+              <p class="text-white/95 text-base sm:text-lg leading-relaxed mb-6">
+                Salvaguardar la <strong>vida, integridad y patrimonio</strong> de la población de <strong>Tonatico</strong> ante riesgos y emergencias mediante acciones de <strong>prevención, preparación, respuesta y recuperación</strong>, con un enfoque humano, ético y profesional.
+              </p>
+
+              <div class="rounded-2xl bg-black/15 border border-white/15 p-5 space-y-3.5">
+                <h4 class="text-xs font-extrabold uppercase tracking-widest text-amber-200 flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>Nuestros Ejes de Acción
+                </h4>
+                <ul class="space-y-3 text-sm">
+                  <li class="flex items-start gap-3">
+                    <span class="w-5 h-5 rounded-md bg-emerald-500 text-white flex items-center justify-center shrink-0 mt-0.5">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                    </span>
+                    <div><p class="font-bold text-white">Prevención y preparación</p><p class="text-white/85 text-xs sm:text-sm">Capacitación y estrategias para reducir riesgos y fortalecer la autoprotección.</p></div>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="w-5 h-5 rounded-md bg-emerald-500 text-white flex items-center justify-center shrink-0 mt-0.5">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                    </span>
+                    <div><p class="font-bold text-white">Atención a emergencias</p><p class="text-white/85 text-xs sm:text-sm">Respuesta rápida y eficiente ante incendios, inundaciones, sismos y contingencias.</p></div>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="w-5 h-5 rounded-md bg-emerald-500 text-white flex items-center justify-center shrink-0 mt-0.5">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                    </span>
+                    <div><p class="font-bold text-white">Gestión integral del riesgo</p><p class="text-white/85 text-xs sm:text-sm">Planes y protocolos para aumentar la resiliencia del municipio.</p></div>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="w-5 h-5 rounded-md bg-emerald-500 text-white flex items-center justify-center shrink-0 mt-0.5">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                    </span>
+                    <div><p class="font-bold text-white">Coordinación interinstitucional</p><p class="text-white/85 text-xs sm:text-sm">Trabajo conjunto con autoridades y ciudadanía para una respuesta oportuna.</p></div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/20 text-center sm:text-left">
+              <p class="text-sm sm:text-base font-extrabold italic text-amber-100">“Trabajamos por un Tonatico más seguro y resiliente.”</p>
+            </div>
+          </div>
+
+          <div class="rounded-3xl bg-white border border-gray-200 p-7 sm:p-9 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3.5 mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-orange-100 text-tonatico-orange flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-widest text-tonatico-gold">Principios de Servicio</span>
+                  <h3 class="text-2xl font-extrabold text-tonatico-charcoal tracking-tight">Valores Institucionales</h3>
+                </div>
+              </div>
+
+              <p class="text-sm sm:text-base text-gray-600 leading-relaxed mb-6">
+                Con estos valores como base, reafirmamos nuestro compromiso con la seguridad, la preparación y la protección permanente de nuestro municipio.
+              </p>
+
+              <ol class="space-y-3.5">
+                <li class="flex items-start gap-3.5 p-3 rounded-2xl bg-tonatico-surface border border-gray-100">
+                  <span class="w-8 h-8 rounded-xl bg-tonatico-orange text-white font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+                  <div><h4 class="font-bold text-tonatico-charcoal text-sm sm:text-base">Compromiso</h4><p class="text-xs sm:text-sm text-gray-600 leading-snug">Dedicamos nuestro esfuerzo y conocimiento al servicio de la población, asumiendo la responsabilidad de salvaguardar vidas y bienes.</p></div>
+                </li>
+                <li class="flex items-start gap-3.5 p-3 rounded-2xl bg-tonatico-surface border border-gray-100">
+                  <span class="w-8 h-8 rounded-xl bg-tonatico-orange text-white font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+                  <div><h4 class="font-bold text-tonatico-charcoal text-sm sm:text-base">Vocación de servicio</h4><p class="text-xs sm:text-sm text-gray-600 leading-snug">Actuamos con entrega, empatía y disposición, siempre buscando el bienestar de quienes nos necesitan en situaciones de emergencia.</p></div>
+                </li>
+                <li class="flex items-start gap-3.5 p-3 rounded-2xl bg-tonatico-surface border border-gray-100">
+                  <span class="w-8 h-8 rounded-xl bg-tonatico-orange text-white font-extrabold text-sm flex items-center justify-center shrink-0">3</span>
+                  <div><h4 class="font-bold text-tonatico-charcoal text-sm sm:text-base">Integridad</h4><p class="text-xs sm:text-sm text-gray-600 leading-snug">Nos conducimos con honestidad, transparencia y ética en cada una de nuestras acciones, generando confianza.</p></div>
+                </li>
+                <li class="flex items-start gap-3.5 p-3 rounded-2xl bg-tonatico-surface border border-gray-100">
+                  <span class="w-8 h-8 rounded-xl bg-tonatico-orange text-white font-extrabold text-sm flex items-center justify-center shrink-0">4</span>
+                  <div><h4 class="font-bold text-tonatico-charcoal text-sm sm:text-base">Profesionalismo</h4><p class="text-xs sm:text-sm text-gray-600 leading-snug">Trabajamos con disciplina, preparación y excelencia, garantizando una respuesta efectiva y oportuna.</p></div>
+                </li>
+                <li class="flex items-start gap-3.5 p-3 rounded-2xl bg-tonatico-surface border border-gray-100">
+                  <span class="w-8 h-8 rounded-xl bg-tonatico-orange text-white font-extrabold text-sm flex items-center justify-center shrink-0">5</span>
+                  <div><h4 class="font-bold text-tonatico-charcoal text-sm sm:text-base">Trabajo en equipo</h4><p class="text-xs sm:text-sm text-gray-600 leading-snug">Fomentamos la cooperación y coordinación entre nuestro personal, instituciones y la comunidad para una gestión integral del riesgo efectiva.</p></div>
+                </li>
+              </ol>
+            </div>
+            <div class="mt-6 pt-4 border-t border-gray-100 text-center sm:text-left">
+              <span class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-tonatico-orange bg-orange-50 border border-orange-200 px-3.5 py-1.5 rounded-full">#Juntos construimos un municipio más seguro y resiliente</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-gray-200 p-7 sm:p-10 shadow-sm">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 pb-6 border-b border-gray-100">
+            <div class="max-w-2xl">
+              <span class="inline-block text-xs font-bold uppercase tracking-widest text-tonatico-gold bg-amber-50 border border-amber-200 px-3 py-1 rounded-full mb-2.5">Trayectoria Municipal</span>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-tonatico-charcoal tracking-tight">Reseña Histórica de Protección Civil Tonatico</h3>
+              <p class="mt-2 text-sm sm:text-base text-gray-600 leading-relaxed">La condición geográfica y demográfica de Tonatico ha hecho indispensable contar con una dependencia estructurada y capacitada, capaz de garantizar una respuesta oportuna y eficaz ante cualquier llamado de auxilio ciudadano.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 shrink-0">
+              <div class="rounded-2xl bg-tonatico-surface border border-gray-200 px-4 py-3 text-center"><p class="text-lg font-extrabold text-tonatico-orange">125</p><p class="text-[11px] font-semibold text-gray-600">Municipios del Edomex (Sureste)</p></div>
+              <div class="rounded-2xl bg-tonatico-surface border border-gray-200 px-4 py-3 text-center"><p class="text-lg font-extrabold text-tonatico-charcoal">91.724 km²</p><p class="text-[11px] font-semibold text-gray-600">Superficie territorial</p></div>
+              <div class="rounded-2xl bg-tonatico-surface border border-gray-200 px-4 py-3 text-center"><p class="text-lg font-extrabold text-emerald-700">12,912</p><p class="text-[11px] font-semibold text-gray-600">Habitantes (Censo 2020)</p></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+            <div class="rounded-2xl bg-tonatico-surface border border-gray-200 p-5 flex flex-col justify-between hover:border-tonatico-orange/50 transition-colors">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="px-3 py-1 rounded-full bg-tonatico-orange text-white text-xs font-extrabold tracking-wide">1993</span>
+                  <span class="text-xs font-bold uppercase tracking-wider text-tonatico-gold">Fundación</span>
+                </div>
+                <h4 class="text-base font-extrabold text-tonatico-charcoal mb-2">Inicio de operaciones</h4>
+                <p class="text-sm text-gray-600 leading-relaxed">Se constituyó y echó a funcionar la Unidad Municipal de Protección Civil, encabezada por el <strong>TUMB Jesús Silverio Acosta García</strong>, marcando el inicio de operaciones de la dependencia.</p>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-tonatico-surface border border-gray-200 p-5 flex flex-col justify-between hover:border-tonatico-orange/50 transition-colors">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="px-3 py-1 rounded-full bg-tonatico-orange text-white text-xs font-extrabold tracking-wide">2016</span>
+                  <span class="text-xs font-bold uppercase tracking-wider text-tonatico-gold">CECOM</span>
+                </div>
+                <h4 class="text-base font-extrabold text-tonatico-charcoal mb-2">Instalaciones y CECOM</h4>
+                <p class="text-sm text-gray-600 leading-relaxed">Se inauguraron oficialmente las instalaciones actualizadas, oficializadas al ámbito del <strong>Centro de Comando y Coordinación de Operaciones (CECOM)</strong>, consolidándose como planta élite de alto riesgo y atención a emergencias.</p>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-tonatico-surface border border-gray-200 p-5 flex flex-col justify-between hover:border-tonatico-orange/50 transition-colors">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="px-3 py-1 rounded-full bg-tonatico-orange text-white text-xs font-extrabold tracking-wide">2019</span>
+                  <span class="text-xs font-bold uppercase tracking-wider text-tonatico-gold">Reconocimiento</span>
+                </div>
+                <h4 class="text-base font-extrabold text-tonatico-charcoal mb-2">Denominación “y Bomberos”</h4>
+                <p class="text-sm text-gray-600 leading-relaxed">Por mandato de la <strong>Cámara de Diputados del Estado de México</strong>, se adicionó la denominación <em>“y Bomberos”</em> al título oficial del municipio por ser considerado pionero en la gestión de riesgos en la entidad.</p>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-orange-50 border border-tonatico-orange/40 p-5 flex flex-col justify-between shadow-sm">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="px-3 py-1 rounded-full bg-tonatico-deep text-white text-xs font-extrabold tracking-wide">2025</span>
+                  <span class="text-xs font-bold uppercase tracking-wider text-tonatico-orange">Enfoque GIR</span>
+                </div>
+                <h4 class="text-base font-extrabold text-tonatico-charcoal mb-2">Gestión Integral del Riesgo</h4>
+                <p class="text-sm text-gray-700 leading-relaxed">Con la meta de consolidar un enfoque integral y prospectivo de la prevención, se reforma la nomenclatura institucional adoptando el nombre de <strong>“Coordinación Municipal de Protección Civil, Gestión Integral del Riesgo y Bomberos de Tonatico, Estado de México”</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ENFOQUE GIR ===================== -->
+    <section id="gir" class="py-16 sm:py-20 bg-white border-b border-gray-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div class="text-center max-w-3xl mx-auto">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-sky-800 bg-sky-100 border border-sky-200 px-3.5 py-1 rounded-full mb-3">Transformación Institucional 2025</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-tonatico-charcoal tracking-tight">Tonatico adopta la Gestión Integral del Riesgo (GIR)</h2>
+          <p class="mt-2 text-lg font-semibold text-tonatico-orange">Una transformación profunda para la protección de todas y todos.</p>
+          <p class="mt-4 text-gray-600 text-base leading-relaxed">A partir del año 2025 cambiamos el nombre de nuestra Coordinación Municipal para adoptar formalmente el enfoque de Gestión Integral del Riesgo. <strong>Este cambio no es solo simbólico. Es una transformación de fondo:</strong> una evolución que responde a los nuevos desafíos del país y del mundo, y a la necesidad urgente de construir un municipio más resiliente, más preparado y más consciente de sus riesgos.</p>
+        </div>
+
+        <div class="rounded-3xl bg-tonatico-surface border border-gray-200 p-7 sm:p-9">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5 space-y-3">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-tonatico-orange"><span class="w-2 h-2 rounded-full bg-tonatico-orange"></span>Nuevo Paradigma Preventivo</span>
+              <h3 class="text-2xl font-extrabold text-tonatico-charcoal">¿Qué es la Gestión Integral del Riesgo (GIR)?</h3>
+              <p class="text-gray-600 text-sm sm:text-base leading-relaxed">Un enfoque moderno que va más allá de atender emergencias. Significa <strong>analizar, reducir y prevenir los riesgos desde sus causas</strong> y de manera participativa, transversal y continua.</p>
+              <p class="text-xs sm:text-sm font-semibold text-tonatico-deep">Ya no basta con apagar incendios o atender sismos. Ahora es indispensable:</p>
+            </div>
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="flex items-start gap-3 bg-white rounded-2xl border border-gray-200 p-4 shadow-sm"><span class="w-8 h-8 rounded-xl bg-sky-100 text-sky-700 font-extrabold text-sm flex items-center justify-center shrink-0">1</span><p class="text-sm font-semibold text-tonatico-charcoal leading-snug">Entender los riesgos desde el territorio</p></div>
+              <div class="flex items-start gap-3 bg-white rounded-2xl border border-gray-200 p-4 shadow-sm"><span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 font-extrabold text-sm flex items-center justify-center shrink-0">2</span><p class="text-sm font-semibold text-tonatico-charcoal leading-snug">Prevenir desde la comunidad</p></div>
+              <div class="flex items-start gap-3 bg-white rounded-2xl border border-gray-200 p-4 shadow-sm"><span class="w-8 h-8 rounded-xl bg-orange-100 text-tonatico-orange font-extrabold text-sm flex items-center justify-center shrink-0">3</span><p class="text-sm font-semibold text-tonatico-charcoal leading-snug">Formar ciudadanía con cultura de autoprotección</p></div>
+              <div class="flex items-start gap-3 bg-white rounded-2xl border border-gray-200 p-4 shadow-sm"><span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 font-extrabold text-sm flex items-center justify-center shrink-0">4</span><p class="text-sm font-semibold text-tonatico-charcoal leading-snug">Planificar con base en datos y mapas de riesgo</p></div>
+              <div class="sm:col-span-2 flex items-start gap-3 bg-white rounded-2xl border border-gray-200 p-4 shadow-sm"><span class="w-8 h-8 rounded-xl bg-tonatico-charcoal text-white font-extrabold text-sm flex items-center justify-center shrink-0">5</span><p class="text-sm font-semibold text-tonatico-charcoal leading-snug">Evaluar, corregir, capacitar y reconstruir mejor</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-gradient-to-br from-sky-900 via-sky-800 to-tonatico-charcoal text-white p-7 sm:p-10 shadow-xl">
+          <div class="max-w-3xl mb-8">
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-sky-200 bg-white/10 border border-white/20 px-3 py-1 rounded-full mb-3">Guía Internacional · ONU</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight">El Marco de Sendai: la guía internacional</h3>
+            <p class="mt-3 text-sky-100 text-sm sm:text-base leading-relaxed">En marzo de 2015, México firmó el <strong>Marco de Sendai para la Reducción del Riesgo de Desastres 2015–2030</strong>, adoptado por la ONU y todos los países miembros. Este documento es la base de la política nacional y estatal actual.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-5"><span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-amber-400 text-tonatico-charcoal font-extrabold text-base mb-3">1</span><h4 class="font-bold text-white text-base leading-snug">Comprender el riesgo de desastres</h4></div>
+            <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-5"><span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-amber-400 text-tonatico-charcoal font-extrabold text-base mb-3">2</span><h4 class="font-bold text-white text-base leading-snug">Fortalecer la gobernanza del riesgo</h4></div>
+            <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-5"><span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-amber-400 text-tonatico-charcoal font-extrabold text-base mb-3">3</span><h4 class="font-bold text-white text-base leading-snug">Invertir en reducción del riesgo</h4></div>
+            <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-5"><span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-amber-400 text-tonatico-charcoal font-extrabold text-base mb-3">4</span><h4 class="font-bold text-white text-base leading-snug">Mejorar la preparación y la reconstrucción resiliente</h4></div>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-white/15">
+            <p class="text-sm sm:text-base font-semibold text-amber-200">El cambio de nombre de nuestra Coordinación obedece al cumplimiento de estas prioridades.</p>
+            <a href="https://www.unisdr.org/files/43291_spanishsendaiframeworkfordisasterri.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white text-sky-900 hover:bg-sky-50 font-extrabold text-sm shadow-md transition-all shrink-0">
+              <span>Conoce el Marco de Sendai en su versión íntegra</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" /></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="rounded-3xl bg-tonatico-surface border border-gray-200 p-7 sm:p-8">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-11 h-11 rounded-2xl bg-amber-100 text-tonatico-gold flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0012 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 01-2.031.352 5.988 5.988 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.971zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 01-2.031.352 5.989 5.989 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.971z" /></svg>
+              </div>
+              <div><span class="text-xs font-bold uppercase tracking-wider text-tonatico-gold">Respaldo Jurídico</span><h3 class="text-xl font-extrabold text-tonatico-charcoal">Base legal de la GIR en México</h3></div>
+            </div>
+            <p class="text-sm text-gray-600 mb-4">La inclusión de la Gestión Integral del Riesgo está respaldada por:</p>
+            <ul class="space-y-3 text-sm sm:text-base text-tonatico-charcoal">
+              <li class="flex items-start gap-2.5"><span class="w-2 h-2 rounded-full bg-tonatico-gold mt-2 shrink-0"></span><span>Ley General de Protección Civil (LGPC)</span></li>
+              <li class="flex items-start gap-2.5"><span class="w-2 h-2 rounded-full bg-tonatico-gold mt-2 shrink-0"></span><span>Programa Nacional de Protección Civil</span></li>
+              <li class="flex items-start gap-2.5"><span class="w-2 h-2 rounded-full bg-tonatico-gold mt-2 shrink-0"></span><span>Programa Estatal de Protección Civil del Estado de México</span></li>
+              <li class="flex items-start gap-2.5"><span class="w-2 h-2 rounded-full bg-tonatico-gold mt-2 shrink-0"></span><span>Reglamentos y normas oficiales mexicanas (NOMs)</span></li>
+              <li class="flex items-start gap-2.5"><span class="w-2 h-2 rounded-full bg-tonatico-gold mt-2 shrink-0"></span><span>Marco de Sendai para la Reducción del Riesgo de Desastres 2015–2030</span></li>
+            </ul>
+          </div>
+          <div class="rounded-3xl bg-tonatico-surface border border-gray-200 p-7 sm:p-8">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63" /></svg>
+              </div>
+              <div><span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Acciones en Marcha</span><h3 class="text-xl font-extrabold text-tonatico-charcoal">¿Qué estamos implementando en Tonatico?</h3></div>
+            </div>
+            <p class="text-sm text-gray-600 mb-4">Acciones estratégicas que fortalecen a nuestro municipio:</p>
+            <ul class="space-y-3 text-sm sm:text-base text-tonatico-charcoal">
+              <li class="flex items-start gap-3"><span class="w-5 h-5 rounded-md bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg></span><span>Creación y emisión del Reglamento Municipal de Protección Civil</span></li>
+              <li class="flex items-start gap-3"><span class="w-5 h-5 rounded-md bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg></span><span>Creación de páginas educativas y de capacitación en línea</span></li>
+              <li class="flex items-start gap-3"><span class="w-5 h-5 rounded-md bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg></span><span>Conformación de Unidades Internas de Protección Civil</span></li>
+              <li class="flex items-start gap-3"><span class="w-5 h-5 rounded-md bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg></span><span>Promoción de simulacros, protocolos y cultura preventiva</span></li>
+              <li class="flex items-start gap-3"><span class="w-5 h-5 rounded-md bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg></span><span>Fortalecimiento de la Coordinación como órgano técnico y rector</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-gradient-to-r from-orange-50 via-amber-50 to-sky-50 border border-tonatico-orange/30 p-7 sm:p-10 text-center">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-tonatico-orange mb-2">¿Qué significa este cambio para ti, como ciudadano?</span>
+          <blockquote class="text-2xl sm:text-3xl font-extrabold text-tonatico-charcoal tracking-tight max-w-3xl mx-auto leading-snug">«Cuando prevenimos, no solo salvamos vidas: salvamos el futuro.»</blockquote>
+          <p class="mt-4 text-gray-700 text-sm sm:text-base max-w-3xl mx-auto leading-relaxed">Este cambio de nombre es solo el principio. Tonatico se encamina a ser un municipio que no solo responde a emergencias, sino que se anticipa, se prepara y se adapta, en beneficio de su población, su territorio y su desarrollo sostenible.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONSULTA CIUDADANA ===================== -->
+    <section id="consulta" class="py-16 sm:py-20 bg-white border-b border-gray-200 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-8">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-tonatico-orange bg-orange-50 border border-orange-200 px-3.5 py-1 rounded-full mb-3">Instrumentos Oficiales</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-tonatico-charcoal tracking-tight">Consulta Ciudadana y Marco Normativo</h2>
+          <p class="mt-3 text-gray-600 text-base sm:text-lg">Desliza o toca las tarjetas para explorar los instrumentos de planeación y normatividad en Tonatico.</p>
+        </div>
+      </div>
+
+      <div id="carruselInstrumentos" class="carrusel-wrap" style="--dot-acc:#D96B27">
+        <button type="button" data-dir="-1" aria-label="Instrumento anterior" class="carrusel-btn carrusel-btn--prev">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
+        </button>
+        <button type="button" data-dir="1" aria-label="Siguiente instrumento" class="carrusel-btn carrusel-btn--next">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+        </button>
+
+        <div class="carrusel-track">
+          <article class="carrusel-card is-active">
+            <div>
+              <div class="carrusel-header carrusel-header--orange">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full mb-3"><span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>Versión 2026 disponible</span>
+                <h3 class="text-2xl font-extrabold leading-tight">Atlas de Riesgos 2026</h3>
+                <p class="text-xs text-white/90 mt-1">Instrumento técnico y cartográfico</p>
+              </div>
+              <p class="text-gray-600 text-sm leading-relaxed mb-4">Identifica zonas susceptibles a fenómenos perturbadores de origen natural o humano en Tonatico, facilitando la prevención y el ordenamiento territorial.</p>
+              <ul class="space-y-2.5 text-sm text-gray-700 border-t border-gray-100 pt-4 mb-6">
+                <li class="flex items-start gap-2.5"><span class="w-2 h-2 rounded-full bg-tonatico-orange mt-1.5 shrink-0"></span><span>Zonas de riesgo hidrometeorológico y geológico.</span></li>
+                <li class="flex items-start gap-2.5"><span class="w-2 h-2 rounded-full bg-tonatico-orange mt-1.5 shrink-0"></span><span>Ubicación de refugios temporales y rutas de atención.</span></li>
+              </ul>
+            </div>
+            <button type="button" onclick="abrirModulo('atlas')" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-tonatico-orange text-white font-bold text-sm shadow-sm hover:bg-tonatico-deep transition-all">
+              <span>Consultar Atlas 2026</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+            </button>
+          </article>
+
+          <article class="carrusel-card">
+            <div>
+              <div class="carrusel-header carrusel-header--charcoal">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-white/15 text-amber-200 px-3 py-1 rounded-full mb-3"><span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>En proceso de emisión</span>
+                <h3 class="text-2xl font-extrabold leading-tight">Reglamento Municipal</h3>
+                <p class="text-xs text-gray-300 mt-1">Marco normativo de Protección Civil</p>
+              </div>
+              <p class="text-gray-600 text-sm leading-relaxed mb-4">Establece las bases, facultades, medidas de seguridad, inspecciones y disposiciones en materia de Gestión Integral del Riesgo y Bomberos en Tonatico.</p>
+              <ul class="space-y-2.5 text-sm text-gray-700 border-t border-gray-100 pt-4 mb-6">
+                <li class="flex items-start gap-2.5"><span class="w-2 h-2 rounded-full bg-tonatico-gold mt-1.5 shrink-0"></span><span>Lineamientos para establecimientos y eventos públicos.</span></li>
+                <li class="flex items-start gap-2.5"><span class="w-2 h-2 rounded-full bg-tonatico-gold mt-1.5 shrink-0"></span><span>En revisión ante Simplificación y Digitalización.</span></li>
+              </ul>
+            </div>
+            <button type="button" onclick="abrirModulo('reglamento')" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-tonatico-charcoal text-white font-bold text-sm shadow-sm hover:bg-gray-800 transition-all">
+              <span>Consultar Reglamento</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+            </button>
+          </article>
+
+          <article class="carrusel-card">
+            <div>
+              <div class="carrusel-header carrusel-header--emerald">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full mb-3"><span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>Enfoque Pueblo Mágico</span>
+                <h3 class="text-2xl font-extrabold leading-tight">Programa Municipal</h3>
+                <p class="text-xs text-emerald-100 mt-1">Protección Civil, GIR y Bomberos</p>
+              </div>
+              <p class="text-gray-600 text-sm leading-relaxed mb-4">Instrumento rector <strong>actualizado y adaptado con enfoque turístico de Pueblo Mágico</strong> para proteger a habitantes y visitantes en aguas termales, grutas y festividades.</p>
+              <ul class="space-y-2.5 text-sm text-gray-700 border-t border-gray-100 pt-4 mb-6">
+                <li class="flex items-start gap-2.5"><span class="w-2 h-2 rounded-full bg-emerald-600 mt-1.5 shrink-0"></span><span>Prevención y atención en zonas turísticas y balnearios.</span></li>
+                <li class="flex items-start gap-2.5"><span class="w-2 h-2 rounded-full bg-emerald-600 mt-1.5 shrink-0"></span><span>Respuesta coordinada ante emergencias municipales.</span></li>
+              </ul>
+            </div>
+            <button type="button" onclick="abrirModulo('programaMunicipal')" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-emerald-600 text-white font-bold text-sm shadow-sm hover:bg-emerald-700 transition-all">
+              <span>Consultar Programa</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+            </button>
+          </article>
+
+          <article class="carrusel-card">
+            <div>
+              <div class="carrusel-header carrusel-header--sky">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full mb-3"><span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>Vigente 2026</span>
+                <h3 class="text-2xl font-extrabold leading-tight">Bando Municipal Tonatico 2026</h3>
+                <p class="text-xs text-sky-100 mt-1">Ordenamiento municipal vigente</p>
+              </div>
+              <p class="text-gray-600 text-sm leading-relaxed mb-4">Norma la organización política y administrativa del municipio, así como los derechos, obligaciones y disposiciones de convivencia y seguridad en Tonatico.</p>
+              <ul class="space-y-2.5 text-sm text-gray-700 border-t border-gray-100 pt-4 mb-6">
+                <li class="flex items-start gap-2.5"><span class="w-2 h-2 rounded-full bg-sky-700 mt-1.5 shrink-0"></span><span>Disposiciones generales de orden público y buen gobierno.</span></li>
+                <li class="flex items-start gap-2.5"><span class="w-2 h-2 rounded-full bg-sky-700 mt-1.5 shrink-0"></span><span>Lineamientos municipales de seguridad y protección civil.</span></li>
+              </ul>
+            </div>
+            <button type="button" onclick="abrirModulo('bandoMunicipal')" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-sky-700 text-white font-bold text-sm shadow-sm hover:bg-sky-800 transition-all">
+              <span>Consultar Bando 2026</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+            </button>
+          </article>
+        </div>
+
+        <p class="sm:hidden text-center text-xs text-gray-500 mt-1">Desliza para ver los instrumentos</p>
+        <div class="carrusel-dots" role="group" aria-label="Elegir instrumento">
+          <button type="button" data-index="0" class="carrusel-dot is-on" aria-label="Atlas de Riesgos 2026"></button>
+          <button type="button" data-index="1" class="carrusel-dot" aria-label="Reglamento Municipal"></button>
+          <button type="button" data-index="2" class="carrusel-dot" aria-label="Programa Municipal"></button>
+          <button type="button" data-index="3" class="carrusel-dot" aria-label="Bando Municipal Tonatico 2026"></button>
+        </div>
+      </div>
+
+      <!-- Aviso "Próximamente": solo informativo, sin enlaces, sin JS -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+        <div class="rounded-2xl border border-dashed border-amber-300 bg-amber-50 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p class="text-sm font-bold text-amber-900">Próximamente en el portal:</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="badge-construccion">Alertas tempranas</span>
+            <span class="badge-construccion">Aprendamos jugando (niños)</span>
+            <span class="badge-construccion">Mapa de refugios temporales</span>
+            <span class="badge-mantenimiento">Directorio de unidades</span>
+            <span class="badge-mantenimiento">Guías descargables</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Aula Virtual -->
+        <div id="aula-virtual" class="mt-12 rounded-3xl bg-gradient-to-br from-tonatico-bright via-tonatico-orange to-tonatico-deep text-white p-7 sm:p-10 shadow-xl border border-amber-200 relative overflow-hidden">
+          <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-7">
+            <div class="max-w-2xl space-y-3">
+              <div class="inline-flex items-center gap-2 bg-white/15 border border-white/25 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider text-amber-200">
+                <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+                <span>Capacitación en Línea · CMPC-GIRyBT</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">Aula Virtual de Protección Civil y Gestión Integral del Riesgo</h3>
+              <p class="text-white/95 text-sm sm:text-base leading-relaxed">Completa tu capacitación teórica en línea, forma y fortalece <strong>Unidades Internas de Protección Civil</strong> y obtén tu pase para práctica operativa. Dirigida a comercios, escuelas, empresas y ciudadanía de Tonatico.</p>
+            </div>
+            <div class="shrink-0 flex flex-col sm:items-center lg:items-end gap-2">
+              <a href="https://pcgirybtonatico.github.io/aula_virtual_cmpcgirybt/" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-tonatico-charcoal hover:bg-gray-800 text-white border border-white/25 font-extrabold text-sm sm:text-base shadow-xl transition-all">
+                <svg class="w-5 h-5 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5" />
+                </svg>
+                <span>Ir al Aula Virtual</span>
+                <svg class="w-4 h-4 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" /></svg>
+              </a>
+              <span class="text-xs text-amber-100 font-medium">Se abre en una nueva pestaña</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clima -->
+        <div id="clima" class="mt-12 rounded-3xl bg-gradient-to-r from-sky-700 via-sky-600 to-sky-800 text-white p-7 sm:p-10 shadow-xl">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="max-w-2xl space-y-3">
+              <span class="inline-block text-xs font-bold uppercase tracking-widest text-sky-200 bg-white/10 border border-white/20 px-3 py-1 rounded-full">Clima</span>
+              <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Pronóstico del clima</h3>
+              <p class="text-sky-100 text-sm sm:text-base leading-relaxed">Consulta el pronóstico del clima que publica la Coordinación General de Protección Civil y Gestión Integral del Riesgo del Estado de México.</p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+              <a href="https://cgproteccioncivil.edomex.gob.mx/pronostico_tiempo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white text-sky-900 font-extrabold text-sm sm:text-base shadow-md hover:bg-sky-50 transition-all">Ver pronóstico del clima</a>
+              <a href="https://cgproteccioncivil.edomex.gob.mx/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 border border-white/30 text-white font-bold text-sm sm:text-base hover:bg-white/20 transition-all">Sitio de la Coordinación Estatal</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Atlas estatal y nacional -->
+        <div id="atlas-riesgos" class="mt-12 rounded-3xl bg-white border border-gray-200 p-7 sm:p-10 shadow-sm scroll-mt-24">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="max-w-2xl space-y-3">
+              <span class="inline-block text-xs font-bold uppercase tracking-widest text-tonatico-orange bg-orange-50 border border-orange-200 px-3 py-1 rounded-full">Atlas de riesgos</span>
+              <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-tonatico-charcoal">Consulta también los atlas estatal y nacional</h3>
+              <p class="text-gray-600 text-sm sm:text-base leading-relaxed">Además del Atlas de Riesgos municipal, puedes consultar el Atlas de Riesgos del Estado de México y el Atlas Nacional de Riesgos, que publica el Centro Nacional de Prevención de Desastres.</p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+              <a href="https://atlasderiesgo.edomex.gob.mx/atlas/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-tonatico-orange text-white font-bold shadow-md hover:bg-tonatico-deep transition-colors">Atlas de Riesgos del Estado de México</a>
+              <a href="http://www.atlasnacionalderiesgos.gob.mx/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white border border-tonatico-orange text-tonatico-orange font-bold hover:bg-orange-50 transition-colors">Atlas Nacional de Riesgos</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TEMPORADA INVERNAL ===================== -->
+    <section id="temporada" class="py-16 sm:py-20 bg-white border-t border-gray-200 scroll-mt-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-tonatico-orange bg-orange-50 border border-orange-200 px-3.5 py-1 rounded-full mb-3">Recomendaciones de protección civil</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-tonatico-charcoal tracking-tight">Temporada Invernal <span style="white-space: nowrap;">2026-2027</span></h2>
+          <p class="mt-3 text-gray-600 text-base sm:text-lg">Materiales de difusión que envió la Coordinación General de Protección Civil del Estado de México. Toca una imagen para verla completa.</p>
+        </div>
+
+        <div class="galeria-invierno">
+          <a href="temporada-invernal-1.webp" target="_blank" rel="noopener"><img src="temporada-invernal-1.webp" alt="Recomendaciones de protección civil para la temporada invernal (infografía 1 de 2)" width="1200" height="1200" loading="lazy" /></a>
+          <a href="temporada-invernal-2.webp" target="_blank" rel="noopener"><img src="temporada-invernal-2.webp" alt="Recomendaciones de protección civil para la temporada invernal (infografía 2 de 2)" width="1200" height="1200" loading="lazy" /></a>
+          <a href="temporada-invernal-3.webp" target="_blank" rel="noopener"><img src="temporada-invernal-3.webp" alt="En esta temporada invernal, no utilices braseros, anafres y estufas para calentar tu casa" width="1200" height="1200" loading="lazy" /></a>
+          <a href="temporada-invernal-4.webp" target="_blank" rel="noopener"><img src="temporada-invernal-4.webp" alt="Prevé riesgos en esta temporada invernal: usa varias capas de ropa, cubre cabeza y manos" width="1200" height="1200" loading="lazy" /></a>
+          <a href="temporada-invernal-5.webp" target="_blank" rel="noopener"><img src="temporada-invernal-5.webp" alt="En esta temporada invernal, protege a tus mascotas, ganado y plantas del frío" width="1200" height="1200" loading="lazy" /></a>
+          <a href="temporada-invernal-6.webp" target="_blank" rel="noopener"><img src="temporada-invernal-6.webp" alt="Ante presencia de neblina: mantén la distancia, no uses luces altas y enciende las intermitentes" width="1200" height="1200" loading="lazy" /></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SERVICIOS ===================== -->
+    <section id="servicios" class="py-16 sm:py-20 bg-tonatico-surface border-t border-gray-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-tonatico-orange bg-orange-50 border border-orange-200 px-3.5 py-1 rounded-full mb-3">Servicios de Emergencia</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-tonatico-charcoal tracking-tight">Atención Prehospitalaria, Bomberos y Rescate</h2>
+          <p class="mt-3 text-gray-600 text-base sm:text-lg">Servicio disponible las 24 horas. Solicita apoyo a la línea directa <strong>721 141 0954</strong> o al <strong>911</strong>.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <article class="bg-white rounded-2xl border border-gray-200 p-7 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-5">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
+              </div>
+              <h3 class="text-xl font-extrabold text-tonatico-charcoal mb-3">Atención Prehospitalaria</h3>
+              <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-5">Primeros auxilios y estabilización de personas lesionadas o enfermas en el lugar de la emergencia, antes de su traslado.</p>
+            </div>
+            <a href="tel:7211410954" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-emerald-600 text-white font-bold text-sm sm:text-base shadow-sm hover:bg-emerald-700 transition-all">Solicitar apoyo</a>
+          </article>
+
+          <article class="bg-white rounded-2xl border border-gray-200 p-7 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center mb-5">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 18a3.75 3.75 0 00.495-7.467 5.99 5.99 0 00-1.925 3.546 5.974 5.974 0 01-2.133-1A3.75 3.75 0 0012 18z" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-extrabold text-tonatico-charcoal mb-3">Bomberos</h3>
+              <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-5">Atención de incendios, fugas y otros siniestros, con acciones de control y protección de personas y bienes.</p>
+            </div>
+            <a href="tel:7211410954" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-red-600 text-white font-bold text-sm sm:text-base shadow-sm hover:bg-red-700 transition-all">Solicitar apoyo</a>
+          </article>
+
+          <article class="bg-white rounded-2xl border border-gray-200 p-7 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mb-5">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" /></svg>
+              </div>
+              <h3 class="text-xl font-extrabold text-tonatico-charcoal mb-3">Rescate</h3>
+              <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-5">Rescate de personas atrapadas o en situación de peligro, con el equipo adecuado para cada tipo de emergencia.</p>
+            </div>
+            <a href="tel:7211410954" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-tonatico-charcoal text-white font-bold text-sm sm:text-base shadow-sm hover:bg-gray-800 transition-all">Solicitar apoyo</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
+        <h3 class="text-xl sm:text-2xl font-extrabold text-tonatico-charcoal">Otros servicios de Protección Civil</h3>
+        <p class="mt-1 text-sm sm:text-base text-gray-600">Protección Civil presta el servicio o atiende la emergencia.</p>
+      </div>
+
+      <div id="carruselServicios" class="carrusel-wrap mt-6" style="--dot-acc:#047857">
+        <button type="button" data-dir="-1" aria-label="Anterior" class="carrusel-btn carrusel-btn--prev">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
+        </button>
+        <button type="button" data-dir="1" aria-label="Siguiente" class="carrusel-btn carrusel-btn--next">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+        </button>
+
+        <div class="carrusel-track">
+
+          <!-- 01: Programa Interno de Protección Civil -->
+          <article class="carrusel-card">
+            <div>
+              <div class="carrusel-header carrusel-header--orange">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full mb-2.5">01 · Trámite · Presencial</span>
+                <h3 class="text-2xl font-extrabold leading-tight">Programa Interno de Protección Civil</h3>
+                <p class="text-xs text-white/90 mt-1">Para empresas, escuelas y comercios</p>
+              </div>
+              <ul class="space-y-2.5 text-sm text-gray-700 mb-5">
+                <li class="flex gap-2.5"><svg class="w-4 h-4 text-tonatico-orange shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>Documento obligatorio para establecimientos con atención al público.</span></li>
+                <li class="flex gap-2.5"><svg class="w-4 h-4 text-tonatico-orange shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>Incluye diagnóstico, plan operativo, brigadas y simulacros.</span></li>
+              </ul>
+            </div>
+            <div class="space-y-2.5">
+              <a href="#tramites" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-tonatico-orange text-white font-bold text-sm hover:bg-tonatico-deep transition-all">Ver requisitos y trámite</a>
+            </div>
+          </article>
+
+          <!-- 02: Asistencia en eventos -->
+          <article class="carrusel-card">
+            <div>
+              <div class="carrusel-header carrusel-header--emerald">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full mb-2.5">02 · Servicio · Por correo</span>
+                <h3 class="text-2xl font-extrabold leading-tight">Asistencia en eventos</h3>
+                <p class="text-xs text-white/90 mt-1">Públicos, sociales o privados</p>
+              </div>
+              <ul class="space-y-2.5 text-sm text-gray-700 mb-5">
+                <li class="flex gap-2.5"><svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>Para que PC cubra fiestas, jaripeos, eventos religiosos, deportivos y masivos.</span></li>
+                <li class="flex gap-2.5"><svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>Pídelo con anticipación.</span></li>
+              </ul>
+            </div>
+
+            <div class="space-y-2.5">
+              <details class="rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700">
+                <summary class="cursor-pointer font-bold text-gray-900">Documentos para solicitarlo (7)</summary>
+                <ul class="mt-3 list-disc space-y-1.5 pl-5">
+                  <li>Oficio simple de solicitud dirigido al Coordinador.</li>
+                  <li>Fecha, hora, lugar exacto y tipo de evento.</li>
+                  <li>Aforo estimado y programa o itinerario del evento.</li>
+                  <li>Croquis del lugar, salidas y punto de reunión.</li>
+                  <li>Nombre y teléfono del responsable del evento.</li>
+                  <li>Identificación oficial del solicitante.</li>
+                  <li>Comprobante de domicilio vigente.</li>
+                </ul>
+              </details>
+              <a href="mailto:proteccion.civil@tonatico.gob.mx?subject=Solicitud%20de%20servicio%3A%20asistencia%20de%20Protecci%C3%B3n%20Civil%20en%20evento" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700 transition-all">Enviar solicitud por correo</a>
+              <p class="pt-1 text-xs text-center text-gray-500">Se envía desde tu correo. Adjunta los documentos.</p>
+            </div>
+          </article>
+
+          <!-- 03: Atención a reportes de emergencia -->
+          <article class="carrusel-card">
+            <div>
+              <div class="carrusel-header carrusel-header--rose">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full mb-2.5">03 · Urgencias · 24/7</span>
+                <h3 class="text-2xl font-extrabold leading-tight">Atención a reportes de emergencia</h3>
+                <p class="text-xs text-white/90 mt-1">Incendio, accidente, fuga, rescate</p>
+              </div>
+              <ul class="space-y-2.5 text-sm text-gray-700 mb-5">
+                <li class="flex gap-2.5"><svg class="w-4 h-4 text-rose-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>No es un trámite: es el servicio diario, las 24 horas.</span></li>
+                <li class="flex gap-2.5"><svg class="w-4 h-4 text-rose-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>Llama al 911 o a la línea directa municipal.</span></li>
+              </ul>
+            </div>
+            <div class="space-y-2.5">
+              <a href="tel:911" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-rose-700 text-white font-bold text-sm hover:bg-rose-800 transition-all">Llamar al 911</a>
+              <a href="tel:7211410954" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border-2 border-rose-200 text-rose-800 font-bold text-sm hover:bg-rose-50 transition-all">Línea directa: 721 141 0954</a>
+            </div>
+          </article>
+
+          <!-- 04: Visto Bueno de Seguridad -->
+          <article class="carrusel-card">
+            <div>
+              <div class="carrusel-header carrusel-header--charcoal">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider bg-white/15 text-amber-200 px-3 py-1 rounded-full mb-2.5">04 · Trámite · Presencial</span>
+                <h3 class="text-2xl font-extrabold leading-tight">Visto Bueno de Seguridad</h3>
+                <p class="text-xs text-gray-300 mt-1">Para eventos masivos y giros específicos</p>
+              </div>
+              <ul class="space-y-2.5 text-sm text-gray-700 mb-5">
+                <li class="flex gap-2.5"><svg class="w-4 h-4 text-tonatico-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>Revisión de medidas de seguridad en inmuebles y eventos.</span></li>
+                <li class="flex gap-2.5"><svg class="w-4 h-4 text-tonatico-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>Incluye inspección física y emisión de constancia.</span></li>
+              </ul>
+            </div>
+            <div class="space-y-2.5">
+              <a href="#tramites" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-tonatico-charcoal text-white font-bold text-sm hover:bg-gray-800 transition-all">Ver requisitos y trámite</a>
+            </div>
+          </article>
+
+          <!-- 05: Capacitación y difusión -->
+          <article class="carrusel-card">
+            <div>
+              <div class="carrusel-header carrusel-header--emerald">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full mb-2.5">05 · Servicio · Por correo</span>
+                <h3 class="text-2xl font-extrabold leading-tight">Capacitación y difusión</h3>
+                <p class="text-xs text-white/90 mt-1">Cultura de la protección civil</p>
+              </div>
+              <ul class="space-y-2.5 text-sm text-gray-700 mb-5">
+                <li class="flex gap-2.5"><svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>Curso, plática o simulacro para escuelas, empresas, comités y población.</span></li>
+                <li class="flex gap-2.5"><svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span>Temas como sismos, incendios, primeros auxilios y evacuación.</span></li>
+              </ul>
+            </div>
+
+            <div class="space-y-2.5">
+              <details class="rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700">
+                <summary class="cursor-pointer font-bold text-gray-900">Documentos para solicitarlo (7)</summary>
+                <ul class="mt-3 list-disc space-y-1.5 pl-5">
+                  <li>Solicitud por escrito dirigida al titular de Protección Civil.</li>
+                  <li>Tema que quieres: sismos, incendios, primeros auxilios, evacuación, etc.</li>
+                  <li>Fecha y hora propuesta, y lugar donde se realizará.</li>
+                  <li>Número de personas que participarán y nombre del responsable.</li>
+                  <li>Teléfono y correo de contacto.</li>
+                  <li>INE del solicitante.</li>
+                  <li>Nombre de la institución, si es para empresa o escuela.</li>
+                </ul>
+              </details>
+              <a href="mailto:proteccion.civil@tonatico.gob.mx?subject=Solicitud%20de%20servicio%3A%20capacitaci%C3%B3n%20en%20protecci%C3%B3n%20civil" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700 transition-all">Enviar solicitud por correo</a>
+              <p class="pt-1 text-xs text-center text-gray-500">Se envía desde tu correo. Adjunta los documentos.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="carrusel-dots" role="group" aria-label="Elegir servicio">
+          <button type="button" data-index="0" class="carrusel-dot is-on" aria-label="Programa Interno de Protección Civil"></button>
+          <button type="button" data-index="1" class="carrusel-dot" aria-label="Asistencia en eventos"></button>
+          <button type="button" data-index="2" class="carrusel-dot" aria-label="Atención a reportes de emergencia"></button>
+          <button type="button" data-index="3" class="carrusel-dot" aria-label="Visto Bueno de Seguridad"></button>
+          <button type="button" data-index="4" class="carrusel-dot" aria-label="Capacitación y difusión"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== UBICACIÓN ===================== -->
+    <section id="ubicacion" class="py-16 sm:py-20 bg-white border-t border-gray-200 scroll-mt-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-tonatico-orange bg-orange-50 border border-orange-200 px-3.5 py-1 rounded-full mb-3">Cómo llegar</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-tonatico-charcoal tracking-tight">Ubicación de la Coordinación</h2>
+          <p class="mt-3 text-gray-600 text-base sm:text-lg">Visítanos en las instalaciones oficiales de Protección Civil Tonatico.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div class="space-y-5">
+            <div class="rounded-2xl bg-tonatico-surface border border-gray-200 p-6">
+              <h3 class="font-extrabold text-tonatico-charcoal text-lg mb-3 flex items-center gap-2">
+                <svg class="w-5 h-5 text-tonatico-orange" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
+                Dirección
+              </h3>
+              <p class="text-gray-700 text-sm sm:text-base leading-relaxed">
+                Carretera Federal Ixtapan de la Sal–Taxco, Km 4.5,<br />
+                Colonia Centro, C.P. 51950,<br />
+                Tonatico, Estado de México.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-tonatico-surface border border-gray-200 p-6">
+              <h3 class="font-extrabold text-tonatico-charcoal text-lg mb-3 flex items-center gap-2">
+                <svg class="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                Horario de oficina
+              </h3>
+              <p class="text-gray-700 text-sm sm:text-base leading-relaxed">
+                Lunes a viernes: 9:00 a 18:00 h<br />
+                Sábados: 9:00 a 13:00 h<br />
+                <strong class="text-emerald-700">Atención de emergencias: 24/7</strong>
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-6">
+              <h3 class="font-extrabold text-emerald-900 text-lg mb-3">Contacto directo</h3>
+              <div class="space-y-2 text-sm sm:text-base">
+                <p class="flex items-center gap-2 text-gray-800">
+                  <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" /></svg>
+                  Línea directa: <a href="tel:7211410954" class="font-extrabold text-emerald-700 underline">721 141 0954</a>
+                </p>
+                <p class="flex items-center gap-2 text-gray-800">
+                  <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" /></svg>
+                  <a href="mailto:proteccion.civil@tonatico.gob.mx" class="underline">proteccion.civil@tonatico.gob.mx</a>
+                </p>
+                <p class="flex items-center gap-2 text-gray-800">
+                  <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3.75h.008v.008H12v-.008zM21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                  Emergencias: <a href="tel:911" class="font-extrabold text-amber-700 underline">911</a>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden border border-gray-200 shadow-md min-h-[400px]">
+            <div id="mapaTonatico" class="w-full h-full min-h-[400px]"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TRÁMITES ===================== -->
+    <section id="tramites" class="py-16 sm:py-20 bg-tonatico-surface border-t border-gray-200 scroll-mt-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-tonatico-orange bg-orange-50 border border-orange-200 px-3.5 py-1 rounded-full mb-3">Atención Ciudadana</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-tonatico-charcoal tracking-tight">Trámites y Servicios</h2>
+          <p class="mt-3 text-gray-600 text-base sm:text-lg">Consulta requisitos, tiempos y costos. Para iniciar cualquier trámite, acude a las oficinas en horario de atención o envía tu solicitud por correo.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <article class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-xl bg-orange-100 text-tonatico-orange flex items-center justify-center font-extrabold shrink-0">1</span>
+              <h3 class="font-extrabold text-tonatico-charcoal text-lg">Programa Interno de Protección Civil</h3>
+            </div>
+            <p class="text-sm text-gray-600 mb-4">Documento obligatorio para establecimientos, escuelas y empresas con atención al público.</p>
+            <ul class="text-sm text-gray-700 space-y-1.5 mb-4 list-disc pl-5">
+              <li>Solicitud por escrito dirigida al Coordinador.</li>
+              <li>Croquis del inmueble con señalamiento de rutas y salidas.</li>
+              <li>Directorio de brigadas internas.</li>
+              <li>Programa anual de simulacros.</li>
+            </ul>
+            <a href="mailto:proteccion.civil@tonatico.gob.mx?subject=Solicitud%3A%20Programa%20Interno%20de%20Protecci%C3%B3n%20Civil" class="inline-flex items-center gap-2 text-sm font-bold text-tonatico-orange hover:text-tonatico-deep">Solicitar informes →</a>
+          </article>
+
+          <article class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-xl bg-orange-100 text-tonatico-orange flex items-center justify-center font-extrabold shrink-0">2</span>
+              <h3 class="font-extrabold text-tonatico-charcoal text-lg">Visto Bueno de Seguridad</h3>
+            </div>
+            <p class="text-sm text-gray-600 mb-4">Revisión de medidas de seguridad en inmuebles, eventos masivos y giros específicos.</p>
+            <ul class="text-sm text-gray-700 space-y-1.5 mb-4 list-disc pl-5">
+              <li>Solicitud por escrito.</li>
+              <li>Documento que acredite la propiedad o posesión del inmueble.</li>
+              <li>Plano de distribución y memoria descriptiva.</li>
+              <li>Comprobante de pago de derechos.</li>
+            </ul>
+            <a href="mailto:proteccion.civil@tonatico.gob.mx?subject=Solicitud%3A%20Visto%20Bueno%20de%20Seguridad" class="inline-flex items-center gap-2 text-sm font-bold text-tonatico-orange hover:text-tonatico-deep">Solicitar informes →</a>
+          </article>
+
+          <article class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-xl bg-orange-100 text-tonatico-orange flex items-center justify-center font-extrabold shrink-0">3</span>
+              <h3 class="font-extrabold text-tonatico-charcoal text-lg">Asistencia en eventos</h3>
+            </div>
+            <p class="text-sm text-gray-600 mb-4">Cobertura de Protección Civil para fiestas, jaripeos, eventos religiosos, deportivos y masivos.</p>
+            <ul class="text-sm text-gray-700 space-y-1.5 mb-4 list-disc pl-5">
+              <li>Oficio de solicitud con al menos 15 días de anticipación.</li>
+              <li>Programa o itinerario del evento.</li>
+              <li>Croquis del lugar con salidas y punto de reunión.</li>
+              <li>Identificación y comprobante de domicilio del solicitante.</li>
+            </ul>
+            <a href="mailto:proteccion.civil@tonatico.gob.mx?subject=Solicitud%3A%20Asistencia%20en%20evento" class="inline-flex items-center gap-2 text-sm font-bold text-tonatico-orange hover:text-tonatico-deep">Solicitar informes →</a>
+          </article>
+
+          <article class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-xl bg-orange-100 text-tonatico-orange flex items-center justify-center font-extrabold shrink-0">4</span>
+              <h3 class="font-extrabold text-tonatico-charcoal text-lg">Capacitación y simulacros</h3>
+            </div>
+            <p class="text-sm text-gray-600 mb-4">Cursos, pláticas y simulacros para escuelas, empresas, comités vecinales y población en general.</p>
+            <ul class="text-sm text-gray-700 space-y-1.5 mb-4 list-disc pl-5">
+              <li>Solicitud por escrito dirigida al titular de Protección Civil.</li>
+              <li>Tema solicitado (sismos, incendios, primeros auxilios, evacuación).</li>
+              <li>Fecha, hora y lugar propuestos.</li>
+              <li>Número de participantes e institución solicitante.</li>
+            </ul>
+            <a href="mailto:proteccion.civil@tonatico.gob.mx?subject=Solicitud%3A%20Capacitaci%C3%B3n%20y%20simulacros" class="inline-flex items-center gap-2 text-sm font-bold text-tonatico-orange hover:text-tonatico-deep">Solicitar informes →</a>
+          </article>
+        </div>
+
+        <div class="mt-10 rounded-2xl bg-emerald-50 border border-emerald-200 p-6 sm:p-8 text-center">
+          <p class="text-sm sm:text-base text-emerald-900">
+            <strong>¿Necesitas atención inmediata?</strong> Para emergencias, llama al
+            <a href="tel:911" class="font-extrabold underline">911</a> o a la línea directa
+            <a href="tel:7211410954" class="font-extrabold underline">721 141 0954</a>. Los trámites se atienden en horario de oficina.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PREVENCIÓN ===================== -->
+    <section id="prevencion" class="py-16 sm:py-20 bg-white border-t border-gray-200 scroll-mt-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-tonatico-orange bg-orange-50 border border-orange-200 px-3.5 py-1 rounded-full mb-3">Cultura de la Prevención</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-tonatico-charcoal tracking-tight">Aprende a protegerte</h2>
+          <p class="mt-3 text-gray-600 text-base sm:text-lg">Recomendaciones básicas de autoprotección para tu familia, tu hogar y tu comunidad.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="bg-tonatico-surface rounded-2xl border border-gray-200 p-6">
+            <div class="w-12 h-12 rounded-2xl bg-orange-100 text-tonatico-orange flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75" /></svg>
+            </div>
+            <h3 class="font-extrabold text-tonatico-charcoal text-lg mb-2">Plan Familiar de Protección Civil</h3>
+            <p class="text-sm text-gray-600">Identifica riesgos en tu casa, define rutas de evacuación y punto de reunión. Practica el plan con tu familia.</p>
+          </article>
+
+          <article class="bg-tonatico-surface rounded-2xl border border-gray-200 p-6">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" /></svg>
+            </div>
+            <h3 class="font-extrabold text-tonatico-charcoal text-lg mb-2">Mochila de emergencia</h3>
+            <p class="text-sm text-gray-600">Documentos, agua, alimentos no perecederos, botiquín, linterna, radio y copia de llaves. Revisa su vigencia cada 6 meses.</p>
+          </article>
+
+          <article class="bg-tonatico-surface rounded-2xl border border-gray-200 p-6">
+            <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>
+            </div>
+            <h3 class="font-extrabold text-tonatico-charcoal text-lg mb-2">Qué hacer en caso de sismo</h3>
+            <p class="text-sm text-gray-600">Mantén la calma. Ubica zonas de menor riesgo. No uses elevadores. Al evacuar, sigue las rutas y no grites ni corras.</p>
+          </article>
+
+          <article class="bg-tonatico-surface rounded-2xl border border-gray-200 p-6">
+            <div class="w-12 h-12 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 18a3.75 3.75 0 00.495-7.467 5.99 5.99 0 00-1.925 3.546 5.974 5.974 0 01-2.133-1A3.75 3.75 0 0012 18z" /></svg>
+            </div>
+            <h3 class="font-extrabold text-tonatico-charcoal text-lg mb-2">Qué hacer en caso de incendio</h3>
+            <p class="text-sm text-gray-600">Aléjate del fuego, avisa al 911, cubre nariz y boca con un trapo húmedo. Gatea si hay humo. No regreses por objetos personales.</p>
+          </article>
+
+          <article class="bg-tonatico-surface rounded-2xl border border-gray-200 p-6">
+            <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-800 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z" /></svg>
+            </div>
+            <h3 class="font-extrabold text-tonatico-charcoal text-lg mb-2">Qué hacer en caso de lluvia</h3>
+            <p class="text-sm text-gray-600">No cruces corrientes de agua. Evita zonas bajas y causes. Desconecta aparatos eléctricos. Mantente atento a los avisos oficiales.</p>
+          </article>
+
+          <article class="bg-tonatico-surface rounded-2xl border border-gray-200 p-6 relative">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" /></svg>
+              </div>
+              <span class="badge-mantenimiento">En mantenimiento</span>
+            </div>
+            <h3 class="font-extrabold text-tonatico-charcoal text-lg mb-2">Guías descargables</h3>
+            <p class="text-sm text-gray-600">Biblioteca de guías, infografías y material descargable sobre riesgos y autoprotección. <span class="font-semibold text-gray-500">Disponible próximamente.</span></p>
+          </article>
+        </div>
+
+        <div class="mt-10 rounded-2xl border border-dashed border-amber-300 bg-amber-50 px-6 py-5 text-center">
+          <p class="text-sm font-semibold text-amber-900">
+            Próximamente: <span class="badge-construccion">Aprendamos jugando (niños)</span>
+            <span class="badge-construccion">Alertas tempranas</span>
+            <span class="badge-mantenimiento">Buscador interno de guías</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROGRAMA ESPECIAL DE LLUVIAS ===================== -->
+    <section id="programa-lluvias" class="py-16 sm:py-20 bg-tonatico-surface border-t border-gray-200 scroll-mt-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-sky-800 bg-sky-100 border border-sky-200 px-3.5 py-1 rounded-full mb-3">Temporada de Lluvias 2026</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-tonatico-charcoal tracking-tight">Programa Especial de Lluvias</h2>
+          <p class="mt-3 text-gray-600 text-base sm:text-lg">Recomendaciones y acciones preventivas durante la temporada de lluvias en Tonatico.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
+            <h3 class="font-extrabold text-tonatico-charcoal text-lg mb-3">Antes de la lluvia</h3>
+            <ul class="space-y-2 text-sm text-gray-700">
+              <li class="flex gap-2"><span class="text-sky-700 font-extrabold">•</span>Limpia azoteas, desagües y coladeras para evitar inundaciones.</li>
+              <li class="flex gap-2"><span class="text-sky-700 font-extrabold">•</span>Poda árboles cercanos a tu vivienda.</li>
+              <li class="flex gap-2"><span class="text-sky-700 font-extrabold">•</span>Refuerza techos y muros en mal estado.</li>
+              <li class="flex gap-2"><span class="text-sky-700 font-extrabold">•</span>Ten a la mano documentos en bolsa de plástico y lámpara de mano.</li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
+            <h3 class="font-extrabold text-tonatico-charcoal text-lg mb-3">Durante la lluvia</h3>
+            <ul class="space-y-2 text-sm text-gray-700">
+              <li class="flex gap-2"><span class="text-sky-700 font-extrabold">•</span>No cruces calles, avenidas o causes con corriente de agua.</li>
+              <li class="flex gap-2"><span class="text-sky-700 font-extrabold">•</span>Desconecta aparatos eléctricos.</li>
+              <li class="flex gap-2"><span class="text-sky-700 font-extrabold">•</span>Evita refugiarte bajo árboles o estructuras metálicas.</li>
+              <li class="flex gap-2"><span class="text-sky-700 font-extrabold">•</span>Atiende las indicaciones de Protección Civil.</li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
+            <h3 class="font-extrabold text-tonatico-charcoal text-lg mb-3">Después de la lluvia</h3>
+            <ul class="space-y-2 text-sm text-gray-700">
+              <li class="flex gap-2"><span class="text-sky-700 font-extrabold">•</span>Revisa el estado de tu vivienda antes de ingresar.</li>
+              <li class="flex gap-2"><span class="text-sky-700 font-extrabold">•</span>No toques cables caídos ni postes dañados.</li>
+              <li class="flex gap-2"><span class="text-sky-700 font-extrabold">•</span>Limpia y desinfecta zonas afectadas por agua estancada.</li>
+              <li class="flex gap-2"><span class="text-sky-700 font-extrabold">•</span>Reporta daños a la línea directa de Protección Civil.</li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
+            <h3 class="font-extrabold text-tonatico-charcoal text-lg mb-3">Reportes y apoyo</h3>
+            <p class="text-sm text-gray-600 mb-3">Para reportar una emergencia relacionada con lluvias:</p>
+            <div class="space-y-2">
+              <a href="tel:911" class="block w-full px-4 py-3 rounded-xl bg-sky-700 text-white text-center font-bold text-sm hover:bg-sky-800 transition-colors">Llamar al 911</a>
+              <a href="tel:7211410954" class="block w-full px-4 py-3 rounded-xl border-2 border-sky-200 text-sky-800 text-center font-bold text-sm hover:bg-sky-50 transition-colors">Línea directa: 721 141 0954</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EMERGENCIAS / CONTACTO ===================== -->
+    <section id="emergencias" class="py-16 sm:py-20 bg-white border-t border-gray-200 scroll-mt-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-red-700 bg-red-50 border border-red-200 px-3.5 py-1 rounded-full mb-3">Atención 24/7</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-tonatico-charcoal tracking-tight">Atención a Emergencias y Contacto</h2>
+          <p class="mt-3 text-gray-600 text-base sm:text-lg">En una emergencia, mantén la calma y llama de inmediato a los servicios de auxilio.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          <a href="tel:911" class="bg-red-600 hover:bg-red-700 text-white rounded-2xl p-7 text-center shadow-lg transition-colors">
+            <p class="text-sm font-bold uppercase tracking-wider text-red-100">Línea nacional</p>
+            <p class="text-5xl font-extrabold mt-2">911</p>
+            <p class="text-sm text-red-100 mt-2">Emergencias 24/7</p>
+          </a>
+          <a href="tel:7211410954" class="bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl p-7 text-center shadow-lg transition-colors">
+            <p class="text-sm font-bold uppercase tracking-wider text-emerald-100">Línea directa Tonatico</p>
+            <p class="text-3xl sm:text-4xl font-extrabold mt-2">721 141 0954</p>
+            <p class="text-sm text-emerald-100 mt-2">Protección Civil y Bomberos</p>
+          </a>
+        </div>
+
+        <div class="mt-10 max-w-4xl mx-auto rounded-2xl bg-tonatico-surface border border-gray-200 p-6">
+          <h3 class="font-extrabold text-tonatico-charcoal text-lg mb-3">Al llamar, ten a la mano:</h3>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-gray-700">
+            <li class="flex gap-2"><span class="text-tonatico-orange font-extrabold">•</span>Ubicación exacta con calles y referencias.</li>
+            <li class="flex gap-2"><span class="text-tonatico-orange font-extrabold">•</span>Número de personas lesionadas.</li>
+            <li class="flex gap-2"><span class="text-tonatico-orange font-extrabold">•</span>Tipo de emergencia (incendio, accidente, fuga, rescate).</li>
+            <li class="flex gap-2"><span class="text-tonatico-orange font-extrabold">•</span>Nombre y teléfono de quien reporta.</li>
+          </ul>
+        </div>
+
+        <div class="mt-6 max-w-4xl mx-auto text-center">
+          <a href="mailto:proteccion.civil@tonatico.gob.mx" class="inline-flex items-center gap-2 text-sm font-bold text-tonatico-orange hover:text-tonatico-deep">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" /></svg>
+            proteccion.civil@tonatico.gob.mx
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="bg-tonatico-charcoal text-gray-300 border-t border-tonatico-gold/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <p class="text-white font-extrabold text-lg mb-3">Protección Civil Tonatico</p>
+          <p class="text-sm leading-relaxed">Coordinación Municipal de Protección Civil, Gestión Integral del Riesgo y Bomberos de Tonatico, Estado de México.</p>
+          <p class="text-sm mt-3">H. Ayuntamiento de Tonatico 2025-2027</p>
+        </div>
+        <div>
+          <p class="text-white font-extrabold text-sm uppercase tracking-wider mb-3">Contacto</p>
+          <ul class="space-y-2 text-sm">
+            <li><a href="tel:7211410954" class="hover:text-emerald-300 transition-colors">Línea directa: 721 141 0954</a></li>
+            <li><a href="tel:911" class="hover:text-amber-300 transition-colors">Emergencias: 911</a></li>
+            <li><a href="mailto:proteccion.civil@tonatico.gob.mx" class="hover:text-tonatico-orange transition-colors">proteccion.civil@tonatico.gob.mx</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-white font-extrabold text-sm uppercase tracking-wider mb-3">Enlaces</p>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#inicio" class="hover:text-tonatico-orange transition-colors">Inicio</a></li>
+            <li><a href="#servicios" class="hover:text-tonatico-orange transition-colors">Servicios</a></li>
+            <li><a href="#tramites" class="hover:text-tonatico-orange transition-colors">Trámites</a></li>
+            <li><a href="#emergencias" class="hover:text-tonatico-orange transition-colors">Emergencias</a></li>
+            <li><a href="aviso-de-privacidad.html" class="hover:text-tonatico-orange transition-colors">Aviso de privacidad</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-white/10 text-xs text-center text-gray-400">
+        © <span id="anioActual">2026</span> H. Ayuntamiento de Tonatico. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== MODAL GENÉRICO ===================== -->
+  <div id="modalModulo" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-labelledby="modalModuloTitulo">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl animate-slide-up">
+      <div class="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between gap-3">
+        <h3 id="modalModuloTitulo" class="text-lg font-extrabold text-tonatico-charcoal">Módulo</h3>
+        <button type="button" onclick="cerrarModulo()" aria-label="Cerrar" class="p-2 rounded-xl hover:bg-gray-100 text-gray-600">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div id="modalModuloContenido" class="px-6 py-5 text-sm text-gray-700 leading-relaxed space-y-3"></div>
+      <div class="px-6 py-4 border-t border-gray-200 flex justify-end gap-2">
+        <a href="tel:7211410954" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700">Línea directa</a>
+        <button type="button" onclick="cerrarModulo()" class="px-4 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 font-bold text-sm text-gray-800">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL AVISO VACACIONAL ===================== -->
+  <div id="modalVacacional" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-labelledby="modalVacacionalTitulo">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl animate-slide-up">
+      <div class="px-6 py-5 border-b border-gray-200 flex items-center justify-between gap-3">
+        <h3 id="modalVacacionalTitulo" class="text-lg font-extrabold text-tonatico-charcoal">Aviso: Periodo vacacional 2026</h3>
+        <button type="button" onclick="cerrarAvisoVacacional()" aria-label="Cerrar" class="p-2 rounded-xl hover:bg-gray-100 text-gray-600">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div class="px-6 py-5 text-sm text-gray-700 space-y-3">
+        <p>Se informa a la ciudadanía que durante el periodo vacacional <strong>la atención de emergencias se mantiene activa las 24 horas</strong>.</p>
+        <p>Para reportar cualquier emergencia, llama al <strong>911</strong> o a la línea directa de Protección Civil Tonatico: <a href="tel:7211410954" class="font-extrabold text-emerald-700 underline">721 141 0954</a>.</p>
+        <p class="text-xs text-gray-500">Los trámites administrativos se reanudan en el horario habitual de oficina.</p>
+      </div>
+      <div class="px-6 py-4 border-t border-gray-200 flex justify-end">
+        <button type="button" onclick="cerrarAvisoVacacional()" class="px-5 py-2.5 rounded-xl bg-tonatico-orange text-white font-bold text-sm hover:bg-tonatico-deep">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    /* ========= Menú móvil ========= */
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const iconOpen = document.getElementById('iconOpen');
+    const iconClose = document.getElementById('iconClose');
+
+    if (mobileMenuBtn) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        iconOpen.classList.toggle('hidden', !isOpen ? false : true);
+        // alternar íconos
+        if (isOpen) {
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+        } else {
+          iconOpen.classList.add('hidden');
+          iconClose.classList.remove('hidden');
+        }
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+    }
+    function cerrarMenuMovil() {
+      if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
       }
     }
 
-    window.mostrarAvisoConstruccion = function (nombre, mensaje) {
-      const seccion = (typeof nombre === 'string' && nombre.trim()) ? nombre.trim() : 'Sección';
-      tituloEl.textContent = seccion + ': en construcción';
-      textoEl.textContent = (typeof mensaje === 'string' && mensaje.trim())
-        ? mensaje.trim()
-        : 'Estamos trabajando en esta sección. Mientras tanto, usa los canales oficiales de emergencia.';
+    /* ========= Modales ========= */
+    const modales = {
+      atlas: {
+        titulo: 'Atlas de Riesgos 2026',
+        contenido: `
+          <p><strong>Instrumento técnico y cartográfico</strong> que identifica zonas susceptibles a fenómenos perturbadores de origen natural o humano en Tonatico.</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Zonas de riesgo hidrometeorológico y geológico.</li>
+            <li>Ubicación de refugios temporales y rutas de atención.</li>
+          </ul>
+          <p class="text-xs text-gray-500">La versión pública completa del Atlas se encuentra en proceso de publicación digital.</p>
+        `
+      },
+      reglamento: {
+        titulo: 'Reglamento Municipal',
+        contenido: `
+          <p>Establece las bases, facultades, medidas de seguridad, inspecciones y disposiciones en materia de <strong>Gestión Integral del Riesgo y Bomberos</strong> en Tonatico.</p>
+          <p class="text-amber-700 font-semibold">Estado: en proceso de emisión y revisión ante Simplificación y Digitalización.</p>
+        `
+      },
+      programaMunicipal: {
+        titulo: 'Programa Municipal',
+        contenido: `
+          <p>Instrumento rector <strong>actualizado y adaptado con enfoque turístico de Pueblo Mágico</strong> para proteger a habitantes y visitantes en aguas termales, grutas y festividades.</p>
+          <p>Incluye prevención y atención en zonas turísticas, balnearios y respuesta coordinada ante emergencias municipales.</p>
+        `
+      },
+      bandoMunicipal: {
+        titulo: 'Bando Municipal Tonatico 2026',
+        contenido: `
+          <p>Norma la organización política y administrativa del municipio, así como los derechos, obligaciones y disposiciones de convivencia y seguridad en Tonatico.</p>
+          <p class="text-sky-800 font-semibold">Vigente 2026.</p>
+        `
+      }
+    };
+
+    function abrirModulo(clave) {
+      const m = modales[clave];
+      if (!m) return;
+      document.getElementById('modalModuloTitulo').textContent = m.titulo;
+      document.getElementById('modalModuloContenido').innerHTML = m.contenido;
+      const modal = document.getElementById('modalModulo');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      document.body.classList.add('overflow-hidden');
-      setTimeout(() => btnCerrar.focus(), 50);
-    };
-
-    window.cerrarAvisoConstruccion = function () {
+    }
+    function cerrarModulo() {
+      const modal = document.getElementById('modalModulo');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
-      syncBodyScroll();
-    };
-
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        window.cerrarAvisoConstruccion();
-      }
+    }
+    document.getElementById('modalModulo')?.addEventListener('click', (e) => {
+      if (e.target.id === 'modalModulo') cerrarModulo();
     });
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
-        window.cerrarAvisoConstruccion();
-      }
+    function abrirAvisoVacacional() {
+      const modal = document.getElementById('modalVacacional');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function cerrarAvisoVacacional() {
+      const modal = document.getElementById('modalVacacional');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    document.getElementById('modalVacacional')?.addEventListener('click', (e) => {
+      if (e.target.id === 'modalVacacional') cerrarAvisoVacacional();
     });
-  })();
-</script>
+
+    /* ========= Carruseles dinámicos ========= */
+    function initCarrusel(id) {
+      const wrap = document.getElementById(id);
+      if (!wrap) return;
+      const track = wrap.querySelector('.carrusel-track');
+      const cards = wrap.querySelectorAll('.carrusel-card');
+      const dots = wrap.querySelectorAll('.carrusel-dot');
+      const prev = wrap.querySelector('.carrusel-btn--prev');
+      const next = wrap.querySelector('.carrusel-btn--next');
+      if (!track || cards.length === 0) return;
+
+      let current = 0;
+
+      const actualizar = (idx) => {
+        if (idx < 0) idx = cards.length - 1;
+        if (idx >= cards.length) idx = 0;
+        current = idx;
+        cards.forEach((c, i) => c.classList.toggle('is-active', i === idx));
+        dots.forEach((d, i) => d.classList.toggle('is-on', i === idx));
+        const card = cards[idx];
+        if (card) {
+          const offset = card.offsetLeft - (track.clientWidth - card.clientWidth) / 2;
+          track.scrollTo({ left: offset, behavior: 'smooth' });
+        }
+      };
+
+      prev?.addEventListener('click', () => actualizar(current - 1));
+      next?.addEventListener('click', () => actualizar(current + 1));
+      dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => actualizar(i));
+      });
+      cards.forEach((card, i) => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('a, button, details, summary')) return;
+          actualizar(i);
+        });
+      });
+
+      // Detectar scroll manual para actualizar el activo
+      let scrollTimer = null;
+      track.addEventListener('scroll', () => {
+        if (scrollTimer) clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => {
+          const center = track.scrollLeft + track.clientWidth / 2;
+          let closest = 0;
+          let minDist = Infinity;
+          cards.forEach((c, i) => {
+            const cCenter = c.offsetLeft + c.clientWidth / 2;
+            const dist = Math.abs(cCenter - center);
+            if (dist < minDist) { minDist = dist; closest = i; }
+          });
+          if (closest !== current) {
+            current = closest;
+            cards.forEach((c, i) => c.classList.toggle('is-active', i === closest));
+            dots.forEach((d, i) => d.classList.toggle('is-on', i === closest));
+          }
+        }, 120);
+      });
+
+      actualizar(0);
+    }
+    initCarrusel('carruselInstrumentos');
+    initCarrusel('carruselServicios');
+
+    /* ========= Mapa de ubicación ========= */
+    function initMapa() {
+      const cont = document.getElementById('mapaTonatico');
+      if (!cont || typeof L === 'undefined') return;
+      // Coordenadas aproximadas de Tonatico centro
+      const map = L.map(cont, { scrollWheelZoom: false }).setView([18.8056, -99.6674], 14);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '© OpenStreetMap'
+      }).addTo(map);
+      L.marker([18.8056, -99.6674]).addTo(map)
+        .bindPopup('<strong>Protección Civil Tonatico</strong><br>Línea directa: 721 141 0954<br>Emergencias: 911');
+    }
+    initMapa();
+
+    /* ========= Año actual en footer ========= */
+    const anioEl = document.getElementById('anioActual');
+    if (anioEl) anioEl.textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
