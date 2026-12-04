@@ -949,8 +949,6 @@
         </button>
 
         <div class="carrusel-track">
-
-          <!-- 01: Programa Interno de Protección Civil -->
           <article class="carrusel-card">
             <div>
               <div class="carrusel-header carrusel-header--orange">
@@ -968,7 +966,6 @@
             </div>
           </article>
 
-          <!-- 02: Asistencia en eventos -->
           <article class="carrusel-card">
             <div>
               <div class="carrusel-header carrusel-header--emerald">
@@ -1000,7 +997,6 @@
             </div>
           </article>
 
-          <!-- 03: Atención a reportes de emergencia -->
           <article class="carrusel-card">
             <div>
               <div class="carrusel-header carrusel-header--rose">
@@ -1019,7 +1015,6 @@
             </div>
           </article>
 
-          <!-- 04: Visto Bueno de Seguridad -->
           <article class="carrusel-card">
             <div>
               <div class="carrusel-header carrusel-header--charcoal">
@@ -1037,7 +1032,6 @@
             </div>
           </article>
 
-          <!-- 05: Capacitación y difusión -->
           <article class="carrusel-card">
             <div>
               <div class="carrusel-header carrusel-header--emerald">
@@ -1097,9 +1091,8 @@
                 Dirección
               </h3>
               <p class="text-gray-700 text-sm sm:text-base leading-relaxed">
-                Carretera Federal Ixtapan de la Sal–Taxco, Km 4.5,<br />
-                Colonia Centro, C.P. 51950,<br />
-                Tonatico, Estado de México.
+                Av. Sebastián Lealva No. 3, Barrio Santa María Sur,<br />
+                C.P. 51950, Tonatico, Estado de México.
               </p>
             </div>
 
@@ -1423,7 +1416,7 @@
     </div>
   </footer>
 
-  <!-- ===================== MODAL GENÉRICO ===================== -->
+  <!-- ===================== MODAL GENÉRICO (DOCUMENTOS Y CLAVE 2589) ===================== -->
   <div id="modalModulo" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-labelledby="modalModuloTitulo">
     <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl animate-slide-up">
       <div class="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between gap-3">
@@ -1433,16 +1426,37 @@
         </button>
       </div>
       <div id="modalModuloContenido" class="px-6 py-5 text-sm text-gray-700 leading-relaxed space-y-3"></div>
-      <div class="px-6 py-4 border-t border-gray-200 flex justify-end gap-2">
+
+      <div id="bloqueClaveProgramador" class="hidden px-6 pb-4">
+        <label for="inputClaveProgramador" class="block text-sm font-semibold text-gray-700 mb-1">
+          Clave de programador
+        </label>
+        <input
+          id="inputClaveProgramador"
+          type="password"
+          inputmode="numeric"
+          autocomplete="off"
+          placeholder="Ingresa la clave de acceso"
+          class="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm text-center tracking-widest focus:outline-none focus:ring-2 focus:ring-tonatico-orange"
+        />
+        <p id="errorClaveProgramador" class="hidden mt-2 text-xs font-semibold text-red-600 text-center" role="alert">
+          Clave incorrecta. Acceso restringido a pruebas técnicas.
+        </p>
+      </div>
+
+      <div class="px-6 py-4 border-t border-gray-200 flex flex-wrap justify-end gap-2">
+        <button type="button" id="btnAbrirDocumentoModulo" class="hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-tonatico-orange text-white font-bold text-sm hover:bg-tonatico-deep">
+          <span>Abrir documento</span>
+        </button>
         <a href="tel:7211410954" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700">Línea directa</a>
         <button type="button" onclick="cerrarModulo()" class="px-4 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 font-bold text-sm text-gray-800">Cerrar</button>
       </div>
     </div>
   </div>
 
-  <!-- ===================== MODAL AVISO VACACIONAL ===================== -->
+  <!-- ===================== MODAL AVISO VACACIONAL 2026 ===================== -->
   <div id="modalVacacional" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-labelledby="modalVacacionalTitulo">
-    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl animate-slide-up">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl animate-slide-up">
       <div class="px-6 py-5 border-b border-gray-200 flex items-center justify-between gap-3">
         <h3 id="modalVacacionalTitulo" class="text-lg font-extrabold text-tonatico-charcoal">Aviso: Periodo vacacional 2026</h3>
         <button type="button" onclick="cerrarAvisoVacacional()" aria-label="Cerrar" class="p-2 rounded-xl hover:bg-gray-100 text-gray-600">
@@ -1450,18 +1464,25 @@
         </button>
       </div>
       <div class="px-6 py-5 text-sm text-gray-700 space-y-3">
-        <p>Se informa a la ciudadanía que durante el periodo vacacional <strong>la atención de emergencias se mantiene activa las 24 horas</strong>.</p>
-        <p>Para reportar cualquier emergencia, llama al <strong>911</strong> o a la línea directa de Protección Civil Tonatico: <a href="tel:7211410954" class="font-extrabold text-emerald-700 underline">721 141 0954</a>.</p>
-        <p class="text-xs text-gray-500">Los trámites administrativos se reanudan en el horario habitual de oficina.</p>
+        <p>Se informa a la ciudadanía que el <strong>Periodo Vacacional 2026</strong> inicia el <strong>lunes 21 de diciembre de 2026</strong> y regresamos el <strong>martes 05 de enero de 2027</strong>.</p>
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs sm:text-sm text-amber-900">
+          <strong>Servicios administrativos:</strong> no estarán disponibles durante este periodo.
+        </div>
+        <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs sm:text-sm text-emerald-800">
+          <strong>Servicios operativos:</strong> Atención Prehospitalaria, Rescate y Bomberos continúan a tu servicio en la línea directa <a href="tel:7211410954" class="font-extrabold underline">721 141 0954</a> y al <a href="tel:911" class="font-extrabold underline">911</a>.
+        </div>
       </div>
       <div class="px-6 py-4 border-t border-gray-200 flex justify-end">
-        <button type="button" onclick="cerrarAvisoVacacional()" class="px-5 py-2.5 rounded-xl bg-tonatico-orange text-white font-bold text-sm hover:bg-tonatico-deep">Entendido</button>
+        <button type="button" id="btnVacacionalEntendido" onclick="cerrarAvisoVacacional()" class="px-5 py-2.5 rounded-xl bg-tonatico-orange text-white font-bold text-sm hover:bg-tonatico-deep">Entendido</button>
       </div>
     </div>
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
+    /* ========= Control aviso vacacional al cargar ========= */
+    const MOSTRAR_VACACIONAL_UNA_VEZ_POR_SESION = false;
+
     /* ========= Menú móvil ========= */
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
@@ -1472,8 +1493,6 @@
       mobileMenuBtn.addEventListener('click', () => {
         const isOpen = !mobileMenu.classList.contains('hidden');
         mobileMenu.classList.toggle('hidden');
-        iconOpen.classList.toggle('hidden', !isOpen ? false : true);
-        // alternar íconos
         if (isOpen) {
           iconOpen.classList.remove('hidden');
           iconClose.classList.add('hidden');
@@ -1503,46 +1522,122 @@
             <li>Zonas de riesgo hidrometeorológico y geológico.</li>
             <li>Ubicación de refugios temporales y rutas de atención.</li>
           </ul>
-          <p class="text-xs text-gray-500">La versión pública completa del Atlas se encuentra en proceso de publicación digital.</p>
-        `
+          <p class="text-xs text-gray-500">El documento se abrirá en una nueva pestaña.</p>
+        `,
+        url: 'https://drive.google.com/file/d/1CTcJi-7oZJZIJxwqpSpXaxqKPcav8cBY/view?usp=sharing',
+        textoBoton: 'Abrir Atlas 2026'
       },
       reglamento: {
         titulo: 'Reglamento Municipal',
         contenido: `
           <p>Establece las bases, facultades, medidas de seguridad, inspecciones y disposiciones en materia de <strong>Gestión Integral del Riesgo y Bomberos</strong> en Tonatico.</p>
-          <p class="text-amber-700 font-semibold">Estado: en proceso de emisión y revisión ante Simplificación y Digitalización.</p>
-        `
+          <p class="text-amber-700 font-semibold">En proceso de emisión: ingresa la clave de programador para abrir el documento de pruebas técnicas.</p>
+        `,
+        url: 'https://drive.google.com/file/d/10xKO0lp0PFBCe2Lyosr9BoO9b0WXbW2t/view?usp=sharing',
+        textoBoton: 'Validar y abrir',
+        claveProgramador: '2589'
       },
       programaMunicipal: {
         titulo: 'Programa Municipal',
         contenido: `
           <p>Instrumento rector <strong>actualizado y adaptado con enfoque turístico de Pueblo Mágico</strong> para proteger a habitantes y visitantes en aguas termales, grutas y festividades.</p>
           <p>Incluye prevención y atención en zonas turísticas, balnearios y respuesta coordinada ante emergencias municipales.</p>
-        `
+        `,
+        url: 'https://drive.google.com/file/d/1polongLvKeK4N9Tb4Z06bE2tsYAWc7az/view?usp=drivesdk',
+        textoBoton: 'Abrir Programa Municipal'
       },
       bandoMunicipal: {
         titulo: 'Bando Municipal Tonatico 2026',
         contenido: `
           <p>Norma la organización política y administrativa del municipio, así como los derechos, obligaciones y disposiciones de convivencia y seguridad en Tonatico.</p>
           <p class="text-sky-800 font-semibold">Vigente 2026.</p>
-        `
+        `,
+        url: 'https://drive.google.com/file/d/1kkUH1lNFXDMB4kdL17jy9wBL1G2VbRDt/view?usp=drivesdk',
+        textoBoton: 'Abrir Bando Municipal 2026'
       }
     };
+
+    const bloqueClaveProgramador = document.getElementById('bloqueClaveProgramador');
+    const inputClaveProgramador = document.getElementById('inputClaveProgramador');
+    const errorClaveProgramador = document.getElementById('errorClaveProgramador');
+    const btnAbrirDocumentoModulo = document.getElementById('btnAbrirDocumentoModulo');
+    let claveRequeridaActual = '';
+
+    function limpiarCampoClave() {
+      if (inputClaveProgramador) inputClaveProgramador.value = '';
+      if (errorClaveProgramador) errorClaveProgramador.classList.add('hidden');
+      claveRequeridaActual = '';
+    }
 
     function abrirModulo(clave) {
       const m = modales[clave];
       if (!m) return;
       document.getElementById('modalModuloTitulo').textContent = m.titulo;
       document.getElementById('modalModuloContenido').innerHTML = m.contenido;
+
+      limpiarCampoClave();
+      claveRequeridaActual = m.claveProgramador || '';
+
+      if (m.url) {
+        btnAbrirDocumentoModulo.classList.remove('hidden');
+        btnAbrirDocumentoModulo.querySelector('span').textContent = m.textoBoton || 'Abrir documento';
+        btnAbrirDocumentoModulo.dataset.url = m.url;
+      } else {
+        btnAbrirDocumentoModulo.classList.add('hidden');
+        btnAbrirDocumentoModulo.dataset.url = '';
+      }
+
+      if (claveRequeridaActual) {
+        bloqueClaveProgramador.classList.remove('hidden');
+      } else {
+        bloqueClaveProgramador.classList.add('hidden');
+      }
+
       const modal = document.getElementById('modalModulo');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+
+      setTimeout(() => {
+        if (claveRequeridaActual && inputClaveProgramador) {
+          inputClaveProgramador.focus();
+        }
+      }, 50);
     }
+
     function cerrarModulo() {
       const modal = document.getElementById('modalModulo');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+      limpiarCampoClave();
     }
+
+    function confirmarDocumentoModulo() {
+      if (claveRequeridaActual) {
+        const valor = (inputClaveProgramador ? inputClaveProgramador.value : '').trim();
+        if (valor !== claveRequeridaActual) {
+          errorClaveProgramador.classList.remove('hidden');
+          inputClaveProgramador.focus();
+          inputClaveProgramador.select();
+          return;
+        }
+        errorClaveProgramador.classList.add('hidden');
+      }
+      const url = btnAbrirDocumentoModulo.dataset.url;
+      if (url) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+      cerrarModulo();
+    }
+
+    btnAbrirDocumentoModulo?.addEventListener('click', confirmarDocumentoModulo);
+    inputClaveProgramador?.addEventListener('input', () => errorClaveProgramador.classList.add('hidden'));
+    inputClaveProgramador?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        confirmarDocumentoModulo();
+      }
+    });
+
     document.getElementById('modalModulo')?.addEventListener('click', (e) => {
       if (e.target.id === 'modalModulo') cerrarModulo();
     });
@@ -1559,6 +1654,15 @@
     }
     document.getElementById('modalVacacional')?.addEventListener('click', (e) => {
       if (e.target.id === 'modalVacacional') cerrarAvisoVacacional();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const mMod = document.getElementById('modalModulo');
+        const mVac = document.getElementById('modalVacacional');
+        if (mMod && !mMod.classList.contains('hidden')) cerrarModulo();
+        if (mVac && !mVac.classList.contains('hidden')) cerrarAvisoVacacional();
+      }
     });
 
     /* ========= Carruseles dinámicos ========= */
@@ -1599,7 +1703,6 @@
         });
       });
 
-      // Detectar scroll manual para actualizar el activo
       let scrollTimer = null;
       track.addEventListener('scroll', () => {
         if (scrollTimer) clearTimeout(scrollTimer);
@@ -1629,7 +1732,6 @@
     function initMapa() {
       const cont = document.getElementById('mapaTonatico');
       if (!cont || typeof L === 'undefined') return;
-      // Coordenadas aproximadas de Tonatico centro
       const map = L.map(cont, { scrollWheelZoom: false }).setView([18.8056, -99.6674], 14);
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
@@ -1643,6 +1745,16 @@
     /* ========= Año actual en footer ========= */
     const anioEl = document.getElementById('anioActual');
     if (anioEl) anioEl.textContent = new Date().getFullYear();
+
+    /* ========= Arranque aviso vacacional ========= */
+    if (MOSTRAR_VACACIONAL_UNA_VEZ_POR_SESION) {
+      if (!sessionStorage.getItem('avisoVacacional2026Visto')) {
+        abrirAvisoVacacional();
+        sessionStorage.setItem('avisoVacacional2026Visto', '1');
+      }
+    } else {
+      abrirAvisoVacacional();
+    }
   </script>
 </body>
 </html>
