@@ -256,6 +256,10 @@
           <span>Bando Municipal Tonatico 2026</span>
           <span class="text-xs font-medium bg-sky-100 text-sky-800 px-2.5 py-0.5 rounded-full shrink-0">Vigente</span>
         </button>
+        <button type="button" onclick="cerrarMenuMovil(); abrirModulo('planDesarrollo');" class="w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange flex items-center justify-between gap-2">
+          <span>Plan de Desarrollo Municipal 2025-2027</span>
+          <span class="text-xs font-medium bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full shrink-0">2025-2027</span>
+        </button>
       </div>
 
       <a href="#clima" onclick="cerrarMenuMovil()" class="block px-4 py-3 rounded-xl text-base font-semibold text-tonatico-charcoal hover:bg-orange-50 hover:text-tonatico-orange">Pronóstico del clima</a>
@@ -377,6 +381,13 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0012 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 01-2.031.352 5.988 5.988 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.971zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 01-2.031.352 5.989 5.989 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.971z" />
                 </svg>
                 <span>Bando Municipal 2026</span>
+              </button>
+
+              <button type="button" onclick="abrirModulo('planDesarrollo')" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white text-tonatico-deep font-bold text-sm sm:text-base shadow-lg hover:bg-orange-50 hover:-translate-y-0.5 transition-all">
+                <svg class="w-5 h-5 text-tonatico-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+                </svg>
+                <span>Plan de Desarrollo 2025-2027</span>
               </button>
 
               <a href="https://pcgirybtonatico.github.io/aula_virtual_cmpcgirybt/" target="_blank" rel="noopener noreferrer"
@@ -784,6 +795,25 @@
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
             </button>
           </article>
+
+          <article class="carrusel-card">
+            <div>
+              <div class="carrusel-header carrusel-header--orange">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full mb-3"><span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>Administración 2025-2027</span>
+                <h3 class="text-2xl font-extrabold leading-tight">Plan de Desarrollo Municipal 2025-2027</h3>
+                <p class="text-xs text-white/90 mt-1">Planeación estratégica de Tonatico</p>
+              </div>
+              <p class="text-gray-600 text-sm leading-relaxed mb-4">Define los objetivos, estrategias, líneas de acción y metas del H. Ayuntamiento de Tonatico para impulsar el desarrollo sostenible y la seguridad integral.</p>
+              <ul class="space-y-2.5 text-sm text-gray-700 border-t border-gray-100 pt-4 mb-6">
+                <li class="flex items-start gap-2.5"><span class="w-2 h-2 rounded-full bg-tonatico-orange mt-1.5 shrink-0"></span><span>Ejes rectores de gobierno, obra pública y bienestar social.</span></li>
+                <li class="flex items-start gap-2.5"><span class="w-2 h-2 rounded-full bg-tonatico-orange mt-1.5 shrink-0"></span><span>Fortalecimiento de la Gestión Integral del Riesgo y Protección Civil.</span></li>
+              </ul>
+            </div>
+            <button type="button" onclick="abrirModulo('planDesarrollo')" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-tonatico-orange text-white font-bold text-sm shadow-sm hover:bg-tonatico-deep transition-all">
+              <span>Consultar Plan 2025-2027</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+            </button>
+          </article>
         </div>
 
         <p class="sm:hidden text-center text-xs text-gray-500 mt-1">Desliza para ver los instrumentos</p>
@@ -792,6 +822,7 @@
           <button type="button" data-index="1" class="carrusel-dot" aria-label="Reglamento Municipal"></button>
           <button type="button" data-index="2" class="carrusel-dot" aria-label="Programa Municipal"></button>
           <button type="button" data-index="3" class="carrusel-dot" aria-label="Bando Municipal Tonatico 2026"></button>
+          <button type="button" data-index="4" class="carrusel-dot" aria-label="Plan de Desarrollo Municipal 2025-2027"></button>
         </div>
       </div>
 
@@ -1405,6 +1436,7 @@
             <li><a href="#servicios" class="hover:text-tonatico-orange transition-colors">Servicios</a></li>
             <li><a href="#tramites" class="hover:text-tonatico-orange transition-colors">Trámites</a></li>
             <li><a href="#emergencias" class="hover:text-tonatico-orange transition-colors">Emergencias</a></li>
+            <li><button type="button" onclick="abrirModulo('planDesarrollo')" class="hover:text-tonatico-orange transition-colors text-left">Plan de Desarrollo Municipal 2025-2027</button></li>
             <li><a href="aviso-de-privacidad.html" class="hover:text-tonatico-orange transition-colors">Aviso de privacidad</a></li>
           </ul>
         </div>
@@ -1554,6 +1586,19 @@
         `,
         url: 'https://drive.google.com/file/d/1kkUH1lNFXDMB4kdL17jy9wBL1G2VbRDt/view?usp=drivesdk',
         textoBoton: 'Abrir Bando Municipal 2026'
+      },
+      planDesarrollo: {
+        titulo: 'Plan de Desarrollo Municipal 2025-2027',
+        contenido: `
+          <p>Instrumento rector de planeación del <strong>H. Ayuntamiento de Tonatico 2025-2027</strong> que establece los ejes estratégicos, objetivos, metas y líneas de acción del municipio.</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Diagnóstico municipal y prioridades de desarrollo sostenible.</li>
+            <li>Acciones en materia de seguridad, infraestructura y Gestión Integral del Riesgo.</li>
+          </ul>
+          <p class="text-xs text-gray-500">El documento se abrirá en una nueva pestaña.</p>
+        `,
+        url: 'https://drive.google.com/file/d/182GeSwBiViOj21LAbgH-fO-g-ws7zM5w/view?usp=drivesdk',
+        textoBoton: 'Abrir Plan de Desarrollo 2025-2027'
       }
     };
 
